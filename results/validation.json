@@ -1,0 +1,184 @@
+{
+  "rules": {
+    "duplicate_asset_id": 6,
+    "dual_operator": 4,
+    "odometer_rollback": 67,
+    "missing_signoff": 18,
+    "stretched_interval": 9,
+    "overdue_task": 18,
+    "inspection_overdue": 6,
+    "orphan_records": 2,
+    "spares_ratio_breach": 2,
+    "spare_not_returned": 3,
+    "transfer_no_receipt": 4,
+    "moved_without_transfer": 2,
+    "missing_after": 2
+  },
+  "score": [
+    {
+      "rule": "duplicate_asset_id",
+      "planted_type": "DUPLICATE_ASSET_ID",
+      "planted": 3,
+      "hits": 3,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "dual_operator",
+      "planted_type": "DUAL_OPERATOR",
+      "planted": 2,
+      "hits": 2,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "odometer_rollback",
+      "planted_type": "ODOMETER_ROLLBACK",
+      "planted": 8,
+      "hits": 8,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 59,
+      "false_alarms_from_duplicate_ids": 59,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "missing_signoff",
+      "planted_type": "MISSING_SIGNOFF",
+      "planted": 18,
+      "hits": 18,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "stretched_interval",
+      "planted_type": "STRETCHED_INTERVAL",
+      "planted": 15,
+      "hits": 9,
+      "misses": 6,
+      "misses_within_grace": 6,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "overdue_task",
+      "planted_type": "OVERDUE_TASK",
+      "planted": 20,
+      "hits": 18,
+      "misses": 2,
+      "misses_within_grace": 2,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "inspection_overdue",
+      "planted_type": "INSPECTION_OVERDUE",
+      "planted": 6,
+      "hits": 6,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "spares_ratio_breach",
+      "planted_type": "SPARES_RATIO_BREACH",
+      "planted": 2,
+      "hits": 2,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "spare_not_returned",
+      "planted_type": "SPARE_NOT_RETURNED",
+      "planted": 3,
+      "hits": 3,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "transfer_no_receipt",
+      "planted_type": "TRANSFER_NO_RECEIPT",
+      "planted": 4,
+      "hits": 4,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "moved_without_transfer",
+      "planted_type": "MOVED_WITHOUT_TRANSFER",
+      "planted": 2,
+      "hits": 2,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    },
+    {
+      "rule": "missing_after",
+      "planted_type": "MISSING_AFTER",
+      "planted": 2,
+      "hits": 2,
+      "misses": 0,
+      "misses_within_grace": 0,
+      "misses_unexplained": 0,
+      "false_alarms": 0,
+      "false_alarms_from_duplicate_ids": 0,
+      "false_alarms_other": 0
+    }
+  ],
+  "totals": {
+    "planted": 85,
+    "hits": 77,
+    "misses": 8,
+    "misses_within_grace": 8,
+    "misses_unexplained": 0,
+    "false_alarms": 59,
+    "false_alarms_from_duplicate_ids": 59,
+    "false_alarms_other": 0
+  },
+  "odometer_rule_after_excluding_shared_ids": {
+    "flags": 8,
+    "planted": 8,
+    "hits": 8
+  },
+  "orphan_asset_ids": [
+    "BUS-0206",
+    "BUS-0585"
+  ],
+  "orphans_match_missing_buses": true,
+  "grace": 0.1
+}

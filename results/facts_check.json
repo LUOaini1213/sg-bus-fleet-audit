@@ -5,6 +5,18 @@
       "with_quote": 33,
       "quote_found_in_source": 33,
       "without_quote": 4
+    },
+    "checklist_sources.csv": {
+      "rows": 45,
+      "with_quote": 34,
+      "quote_found_in_source": 34,
+      "without_quote": 11
+    },
+    "plan_review_criteria.csv": {
+      "rows": 12,
+      "with_quote": 12,
+      "quote_found_in_source": 12,
+      "without_quote": 0
     }
   },
   "missing": [],

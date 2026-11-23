@@ -1,0 +1,19 @@
+item_id,category,check,evidence,method,rule_in_this_repo,basis,source_id
+AC01,Work Instructions,Each preventive-maintenance task was done by the steps in the operator's work instruction,Job cards against the work instruction; observe one job per task type,Sample and observation,,ILLUSTRATIVE,
+AC02,Work Instructions,Every job card carries a technician sign-off and a separate supervisor sign-off,Maintenance records,Data rule on every record,missing_signoff,ILLUSTRATIVE,
+AC03,Work Instructions,Defects are closed with a cause recorded and repeat defects are reviewed before closure,Defect records for the same bus and system within 30 days,Data rule and sample,repeat_flags,ILLUSTRATIVE,
+AC04,Work Instructions,Odometer readings on job cards are consistent over time,Maintenance records in date order,Data rule on every record,odometer_rollback,ILLUSTRATIVE,
+AC05,OEM-recommended regimes,Each task is done within its interval plus the agreed allowance,Dates of consecutive completions per bus and task,Data rule on every record,stretched_interval,ILLUSTRATIVE,
+AC06,OEM-recommended regimes,No applicable task is overdue on the audit date,Last completion per bus and task,Data rule on every bus,overdue_task,ILLUSTRATIVE,
+AC07,OEM-recommended regimes,The plan's tasks and intervals match the manufacturer's current schedule for each bus model,Maintenance plan against the manufacturer's schedule (not public; the operator must produce it),Document review,,ILLUSTRATIVE,
+AC08,OEM-recommended regimes,High-voltage battery and charging-interface tasks exist for electric buses,Maintenance plan by propulsion type,Document review,electric_tasks,ILLUSTRATIVE,
+AC09,Regulatory requirements,Every public bus has passed its periodic inspection within the last six months,Inspection records,Data rule on every bus,inspection_overdue,SOURCED,S13
+AC10,Regulatory requirements,Technicians doing high-voltage work hold the NESS-BUS certification,Certification register against names on high-voltage job cards,Sample,,SOURCED,S17
+AC11,Regulatory requirements,Software updates were applied on site over a wired connection after approval,Update log against approvals,Sample,,SOURCED,S18
+AC12,Regulatory requirements,Depot chargers are of type-approved models and inspected at the required frequency,Charger list and inspection records,Document review,,SOURCED,S19
+AC13,Industry standards,The asset register is complete: one row and one asset ID per bus,Register against buses seen in the depot,Data rule and physical count,duplicate_asset_id,SOURCED,S22
+AC14,Industry standards,Condition of each bus is assessed and recorded,Condition ratings in the register,Document review,condition_recorded,SOURCED,S22
+AC15,Industry standards,Reliability is measured and reviewed (distance between failures; repeat defects),Monthly reliability report,Recalculation,mdbf,SOURCED,S24
+AC16,Contractual obligations,Every bus transferred between operators has a release and a receiving record,Transfer log against both registers,Reconciliation of every bus,transfer_no_receipt,ILLUSTRATIVE,
+AC17,Contractual obligations,No bus is recorded under two operators and none is missing after a transition,Registers before and after,Reconciliation of every bus,dual_operator,ILLUSTRATIVE,
+AC18,Contractual obligations,Temporary spares are returned by the agreed date and spares stay within the permitted ratio,Transfer log and register by package,Data rule on every package,spares_ratio_breach,ILLUSTRATIVE,

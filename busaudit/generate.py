@@ -10,6 +10,7 @@ Run: python -m busaudit.generate
 from __future__ import annotations
 
 from datetime import date, timedelta
+from math import ceil
 
 import numpy as np
 import pandas as pd
@@ -260,9 +261,7 @@ def generate(seed: int = C.SEED) -> dict[str, pd.DataFrame]:
         seg = start
         while seg <= C.REF_DATE:
             age = int((seg - bus["in_service_date"]).days // 365.25)
-            seg_end = min(C.REF_DATE, bus["in_service_date"] + timedelta(days=int((age + 1) * 365.25) - 1))
-            if seg_end < seg:
-                seg_end = seg
+            seg_end = min(C.REF_DATE, bus["in_service_date"] + timedelta(days=ceil((age + 1) * 365.25) - 1))
             days = (seg_end - seg).days + 1
             for off in sorted(rng.integers(0, days, size=_count(rng, bus, age, days, depot_at(i, seg)))):
                 d = seg + timedelta(days=int(off))

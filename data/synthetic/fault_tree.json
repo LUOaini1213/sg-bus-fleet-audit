@@ -1,0 +1,19 @@
+{
+  "label": "SYNTHETIC incident, ILLUSTRATIVE probabilities per bus-year; not based on any real event",
+  "gate": "AND",
+  "name": "Smoke and heat damage in the engine compartment of a diesel bus in service",
+  "children": [
+    {"gate": "OR", "name": "Heat source present", "children": [
+      {"event": "E1", "name": "Hot exhaust surface exposed (heat shield or lagging missing)", "p": 0.03},
+      {"event": "E2", "name": "Power cable chafed through and arcing", "p": 0.02},
+      {"event": "E3", "name": "Seized bearing in an ancillary drive", "p": 0.01}]},
+    {"gate": "OR", "name": "Combustible material present", "children": [
+      {"event": "E4", "name": "Oil leak from a perished hose", "p": 0.04},
+      {"event": "E5", "name": "Oil-soaked dirt left in the compartment", "p": 0.05}]},
+    {"gate": "AND", "name": "Condition not caught before it escalated", "children": [
+      {"event": "E6", "name": "Safety check late or leak not acted on", "p": 0.10},
+      {"gate": "OR", "name": "No second line of defence", "children": [
+        {"event": "E7", "name": "Annual thermal scan overdue", "p": 0.20},
+        {"event": "E8", "name": "Repeat defect closed without finding the cause", "p": 0.15}]}]}
+  ]
+}

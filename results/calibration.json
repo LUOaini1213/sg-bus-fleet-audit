@@ -1,0 +1,181 @@
+{
+  "official_omnibuses_end_2025": 6067,
+  "scale": 10,
+  "synthetic_buses": 607,
+  "size_difference_pct": 0.049,
+  "propulsion": {
+    "diesel": 560,
+    "hybrid": 5,
+    "electric": 42
+  },
+  "electric_share_synthetic_pct": 6.919,
+  "electric_share_derived_pct": 6.923,
+  "age_bands": [
+    {
+      "age": 0,
+      "official_all_buses": 942,
+      "official_share": 0.051,
+      "synthetic": 31,
+      "synthetic_share": 0.051,
+      "difference_pp": -0.024
+    },
+    {
+      "age": 1,
+      "official_all_buses": 1037,
+      "official_share": 0.056,
+      "synthetic": 34,
+      "synthetic_share": 0.056,
+      "difference_pp": -0.048
+    },
+    {
+      "age": 2,
+      "official_all_buses": 787,
+      "official_share": 0.043,
+      "synthetic": 26,
+      "synthetic_share": 0.043,
+      "difference_pp": -0.004
+    },
+    {
+      "age": 3,
+      "official_all_buses": 535,
+      "official_share": 0.029,
+      "synthetic": 18,
+      "synthetic_share": 0.03,
+      "difference_pp": 0.051
+    },
+    {
+      "age": 4,
+      "official_all_buses": 642,
+      "official_share": 0.035,
+      "synthetic": 21,
+      "synthetic_share": 0.035,
+      "difference_pp": -0.038
+    },
+    {
+      "age": 5,
+      "official_all_buses": 615,
+      "official_share": 0.034,
+      "synthetic": 20,
+      "synthetic_share": 0.033,
+      "difference_pp": -0.055
+    },
+    {
+      "age": 6,
+      "official_all_buses": 1108,
+      "official_share": 0.06,
+      "synthetic": 37,
+      "synthetic_share": 0.061,
+      "difference_pp": 0.06
+    },
+    {
+      "age": 7,
+      "official_all_buses": 935,
+      "official_share": 0.051,
+      "synthetic": 31,
+      "synthetic_share": 0.051,
+      "difference_pp": 0.014
+    },
+    {
+      "age": 8,
+      "official_all_buses": 1637,
+      "official_share": 0.089,
+      "synthetic": 54,
+      "synthetic_share": 0.089,
+      "difference_pp": -0.021
+    },
+    {
+      "age": 9,
+      "official_all_buses": 1717,
+      "official_share": 0.094,
+      "synthetic": 57,
+      "synthetic_share": 0.094,
+      "difference_pp": 0.037
+    },
+    {
+      "age": 10,
+      "official_all_buses": 1627,
+      "official_share": 0.089,
+      "synthetic": 54,
+      "synthetic_share": 0.089,
+      "difference_pp": 0.033
+    },
+    {
+      "age": 11,
+      "official_all_buses": 1477,
+      "official_share": 0.08,
+      "synthetic": 49,
+      "synthetic_share": 0.081,
+      "difference_pp": 0.027
+    },
+    {
+      "age": 12,
+      "official_all_buses": 1009,
+      "official_share": 0.055,
+      "synthetic": 33,
+      "synthetic_share": 0.054,
+      "difference_pp": -0.06
+    },
+    {
+      "age": 13,
+      "official_all_buses": 850,
+      "official_share": 0.046,
+      "synthetic": 28,
+      "synthetic_share": 0.046,
+      "difference_pp": -0.018
+    },
+    {
+      "age": 14,
+      "official_all_buses": 961,
+      "official_share": 0.052,
+      "synthetic": 32,
+      "synthetic_share": 0.053,
+      "difference_pp": 0.037
+    },
+    {
+      "age": 15,
+      "official_all_buses": 579,
+      "official_share": 0.032,
+      "synthetic": 19,
+      "synthetic_share": 0.031,
+      "difference_pp": -0.024
+    },
+    {
+      "age": 16,
+      "official_all_buses": 836,
+      "official_share": 0.046,
+      "synthetic": 28,
+      "synthetic_share": 0.046,
+      "difference_pp": 0.059
+    },
+    {
+      "age": 17,
+      "official_all_buses": 648,
+      "official_share": 0.035,
+      "synthetic": 22,
+      "synthetic_share": 0.036,
+      "difference_pp": 0.094
+    },
+    {
+      "age": 18,
+      "official_all_buses": 284,
+      "official_share": 0.015,
+      "synthetic": 9,
+      "synthetic_share": 0.015,
+      "difference_pp": -0.064
+    },
+    {
+      "age": 19,
+      "official_all_buses": 131,
+      "official_share": 0.007,
+      "synthetic": 4,
+      "synthetic_share": 0.007,
+      "difference_pp": -0.055
+    }
+  ],
+  "age_max_abs_difference_pp": 0.094,
+  "caveats": [
+    "Official age and fuel tables cover all 18,357 buses of every category, not the 6,067 omnibuses alone",
+    "The electric share divides a planned deployment figure (420, early 2026) by the end-2025 omnibus count",
+    "Which buses are electric or hybrid, and every operator, depot and package, is invented"
+  ]
+}

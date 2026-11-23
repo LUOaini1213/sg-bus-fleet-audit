@@ -1,0 +1,87 @@
+{
+  "top_event": "Smoke and heat damage in the engine compartment of a diesel bus in service",
+  "top_probability_per_bus_year": 0.00016588,
+  "minimal_cut_sets": [
+    [
+      "E1",
+      "E4",
+      "E6",
+      "E7"
+    ],
+    [
+      "E1",
+      "E4",
+      "E6",
+      "E8"
+    ],
+    [
+      "E1",
+      "E5",
+      "E6",
+      "E7"
+    ],
+    [
+      "E1",
+      "E5",
+      "E6",
+      "E8"
+    ],
+    [
+      "E2",
+      "E4",
+      "E6",
+      "E7"
+    ],
+    [
+      "E2",
+      "E4",
+      "E6",
+      "E8"
+    ],
+    [
+      "E2",
+      "E5",
+      "E6",
+      "E7"
+    ],
+    [
+      "E2",
+      "E5",
+      "E6",
+      "E8"
+    ],
+    [
+      "E3",
+      "E4",
+      "E6",
+      "E7"
+    ],
+    [
+      "E3",
+      "E4",
+      "E6",
+      "E8"
+    ],
+    [
+      "E3",
+      "E5",
+      "E6",
+      "E7"
+    ],
+    [
+      "E3",
+      "E5",
+      "E6",
+      "E8"
+    ]
+  ],
+  "tracker": {
+    "total": 7,
+    "open": 4,
+    "overdue": 2,
+    "closed": 3,
+    "verified": 2
+  },
+  "tracker_as_at": "2025-12-31",
+  "label": "SYNTHETIC incident, ILLUSTRATIVE probabilities"
+}

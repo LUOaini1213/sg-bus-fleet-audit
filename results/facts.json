@@ -1,0 +1,18 @@
+{
+  "facts": 37,
+  "verified": 31,
+  "unverified": 6,
+  "sources": 25,
+  "checklist": {
+    "SPEC": {
+      "items": 25,
+      "sourced": 19,
+      "assumption": 6
+    },
+    "FAI": {
+      "items": 20,
+      "sourced": 15,
+      "assumption": 5
+    }
+  }
+}

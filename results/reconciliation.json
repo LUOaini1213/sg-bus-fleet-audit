@@ -1,0 +1,249 @@
+{
+  "rows_before": 607,
+  "rows_after": 607,
+  "distinct_buses_before": 607,
+  "distinct_buses_after": 605,
+  "row_counts_tie": true,
+  "classes": {
+    "UNCHANGED": 551,
+    "TRANSFERRED": 43,
+    "RETURNED": 3,
+    "TRANSFER_NO_RECEIPT": 4,
+    "MOVED_WITHOUT_TRANSFER": 2,
+    "TRANSFER_NOT_REFLECTED": 0,
+    "DUAL_OPERATOR": 2,
+    "MISSING_AFTER": 2,
+    "NEW_AFTER": 0
+  },
+  "accounted_for": 597,
+  "exceptions": 10,
+  "total_classified": 607,
+  "ambiguous_transfers": [],
+  "roll_forward": [
+    {
+      "operator_id": "OP-A",
+      "opening": 220,
+      "released": 42,
+      "received": 4,
+      "expected_closing": 182,
+      "register_closing": 182,
+      "difference": 0
+    },
+    {
+      "operator_id": "OP-B",
+      "opening": 172,
+      "released": 7,
+      "received": 3,
+      "expected_closing": 168,
+      "register_closing": 168,
+      "difference": 0
+    },
+    {
+      "operator_id": "OP-C",
+      "opening": 129,
+      "released": 3,
+      "received": 44,
+      "expected_closing": 170,
+      "register_closing": 175,
+      "difference": 5
+    },
+    {
+      "operator_id": "OP-D",
+      "opening": 86,
+      "released": 3,
+      "received": 0,
+      "expected_closing": 83,
+      "register_closing": 82,
+      "difference": -1
+    }
+  ],
+  "spares": [
+    {
+      "package_id": "PKG-01",
+      "scheduled": 40,
+      "spares": 4,
+      "ratio": 0.1,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-02",
+      "scheduled": 44,
+      "spares": 4,
+      "ratio": 0.0909,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-03",
+      "scheduled": 40,
+      "spares": 4,
+      "ratio": 0.1,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-04",
+      "scheduled": 40,
+      "spares": 4,
+      "ratio": 0.1,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-05",
+      "scheduled": 40,
+      "spares": 8,
+      "ratio": 0.2,
+      "breach": true
+    },
+    {
+      "package_id": "PKG-06",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-07",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-08",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-09",
+      "scheduled": 35,
+      "spares": 4,
+      "ratio": 0.1143,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-10",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-11",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-12",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    },
+    {
+      "package_id": "PKG-13",
+      "scheduled": 39,
+      "spares": 0,
+      "ratio": 0.0,
+      "breach": true
+    },
+    {
+      "package_id": "PKG-14",
+      "scheduled": 39,
+      "spares": 4,
+      "ratio": 0.1026,
+      "breach": false
+    }
+  ],
+  "spares_band": [
+    0.07,
+    0.13
+  ],
+  "transfer_rows": 55,
+  "spare_rows_listed_twice": 1,
+  "spares_missing_after": 1,
+  "exceptions_list": [
+    {
+      "registration": "SYN1005",
+      "asset_id": "BUS-0054",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-A/DEP-03/PKG-05 + OP-C/DEP-08/PKG-05",
+      "transfers": 1,
+      "class": "DUAL_OPERATOR"
+    },
+    {
+      "registration": "SYN1026",
+      "asset_id": "BUS-0221",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-C/DEP-08/PKG-05",
+      "transfers": 1,
+      "class": "TRANSFER_NO_RECEIPT"
+    },
+    {
+      "registration": "SYN1223",
+      "asset_id": "BUS-0555",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-C/DEP-08/PKG-05",
+      "transfers": 1,
+      "class": "TRANSFER_NO_RECEIPT"
+    },
+    {
+      "registration": "SYN1354",
+      "asset_id": "BUS-0084",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-C/DEP-08/PKG-05",
+      "transfers": 0,
+      "class": "MOVED_WITHOUT_TRANSFER"
+    },
+    {
+      "registration": "SYN1389",
+      "asset_id": "BUS-0585",
+      "before": "OP-D/DEP-07/PKG-13",
+      "after": "",
+      "transfers": 0,
+      "class": "MISSING_AFTER"
+    },
+    {
+      "registration": "SYN1419",
+      "asset_id": "BUS-0296",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-C/DEP-08/PKG-05",
+      "transfers": 0,
+      "class": "MOVED_WITHOUT_TRANSFER"
+    },
+    {
+      "registration": "SYN1430",
+      "asset_id": "BUS-0206",
+      "before": "OP-C/DEP-06/PKG-10",
+      "after": "",
+      "transfers": 0,
+      "class": "MISSING_AFTER"
+    },
+    {
+      "registration": "SYN1447",
+      "asset_id": "BUS-0474",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-A/DEP-03/PKG-05 + OP-C/DEP-08/PKG-05",
+      "transfers": 1,
+      "class": "DUAL_OPERATOR"
+    },
+    {
+      "registration": "SYN1449",
+      "asset_id": "BUS-0514",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-C/DEP-08/PKG-05",
+      "transfers": 1,
+      "class": "TRANSFER_NO_RECEIPT"
+    },
+    {
+      "registration": "SYN1452",
+      "asset_id": "BUS-0159",
+      "before": "OP-A/DEP-03/PKG-05",
+      "after": "OP-C/DEP-08/PKG-05",
+      "transfers": 1,
+      "class": "TRANSFER_NO_RECEIPT"
+    }
+  ]
+}

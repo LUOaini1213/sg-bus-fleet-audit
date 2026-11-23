@@ -1,0 +1,8 @@
+action_id,type,action,addresses,owner_role,due_date,closed_date,effectiveness_checked
+PA-01,CORRECTIVE,Replace the perished hose and clean the compartment on the bus involved,E4|E5,Depot engineering,2025-11-20,2025-11-19,Y
+PA-02,CORRECTIVE,Inspect the same hose on every bus of the same age group at the depot,E4,Depot engineering,2025-12-05,2025-12-03,Y
+PA-03,PREVENTIVE,Flag any defect repeated on the same bus and system within 30 days for a cause review before closure,E8,Maintenance planning,2025-12-19,2025-12-18,N
+PA-04,PREVENTIVE,Require a supervisor sign-off before a safety check record can be closed,E6,Maintenance planning,2025-12-19,,N
+PA-05,PREVENTIVE,Add an age-based hose replacement task for buses over ten years old to the maintenance plan,E4,Fleet engineering,2026-01-31,,N
+PA-06,PREVENTIVE,Report overdue annual thermal scans weekly to the depot manager,E7,Depot manager,2025-12-12,,N
+PA-07,PREVENTIVE,Share the learning points with the other depots,E6|E8,Safety,2026-01-16,,N

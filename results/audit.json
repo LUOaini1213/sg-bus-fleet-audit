@@ -1,0 +1,586 @@
+{
+  "risk_weights": {
+    "mean_age": 0.25,
+    "electric_share": 0.15,
+    "defects_per_100k_km": 0.3,
+    "repeat_rate": 0.3
+  },
+  "depot_risk": [
+    {
+      "depot_id": "DEP-05",
+      "buses": 82,
+      "mean_age": 10.0039,
+      "electric_share": 0.0,
+      "defects_per_100k_km": 19.2566,
+      "repeat_rate": 0.3072,
+      "score": 0.85,
+      "rank": 1
+    },
+    {
+      "depot_id": "DEP-07",
+      "buses": 82,
+      "mean_age": 9.8432,
+      "electric_share": 0.0,
+      "defects_per_100k_km": 11.8255,
+      "repeat_rate": 0.1801,
+      "score": 0.3061,
+      "rank": 2
+    },
+    {
+      "depot_id": "DEP-01",
+      "buses": 92,
+      "mean_age": 9.7606,
+      "electric_share": 0.0,
+      "defects_per_100k_km": 12.006,
+      "repeat_rate": 0.1734,
+      "score": 0.2875,
+      "rank": 3
+    },
+    {
+      "depot_id": "DEP-04",
+      "buses": 86,
+      "mean_age": 9.9469,
+      "electric_share": 0.0,
+      "defects_per_100k_km": 11.4717,
+      "repeat_rate": 0.1688,
+      "score": 0.2853,
+      "rank": 4
+    },
+    {
+      "depot_id": "DEP-02",
+      "buses": 88,
+      "mean_age": 8.4846,
+      "electric_share": 0.2045,
+      "defects_per_100k_km": 12.1046,
+      "repeat_rate": 0.1707,
+      "score": 0.256,
+      "rank": 5
+    },
+    {
+      "depot_id": "DEP-08",
+      "buses": 47,
+      "mean_age": 9.5636,
+      "electric_share": 0.0,
+      "defects_per_100k_km": 10.9031,
+      "repeat_rate": 0.1662,
+      "score": 0.2057,
+      "rank": 6
+    },
+    {
+      "depot_id": "DEP-06",
+      "buses": 128,
+      "mean_age": 8.2279,
+      "electric_share": 0.1875,
+      "defects_per_100k_km": 11.5266,
+      "repeat_rate": 0.1574,
+      "score": 0.1599,
+      "rank": 7
+    }
+  ],
+  "selected_depots": [
+    "DEP-05",
+    "DEP-07",
+    "DEP-02"
+  ],
+  "top_by_score_only": [
+    "DEP-05",
+    "DEP-07",
+    "DEP-01"
+  ],
+  "confidence": 0.95,
+  "tolerable_rate": 0.05,
+  "allowed_deviations": 1,
+  "sample_size_per_depot": 93,
+  "sample_size_table": [
+    {
+      "confidence": 0.9,
+      "tolerable_rate": 0.1,
+      "allowed": 0,
+      "n": 22
+    },
+    {
+      "confidence": 0.9,
+      "tolerable_rate": 0.1,
+      "allowed": 1,
+      "n": 38
+    },
+    {
+      "confidence": 0.9,
+      "tolerable_rate": 0.05,
+      "allowed": 0,
+      "n": 45
+    },
+    {
+      "confidence": 0.9,
+      "tolerable_rate": 0.05,
+      "allowed": 1,
+      "n": 77
+    },
+    {
+      "confidence": 0.9,
+      "tolerable_rate": 0.02,
+      "allowed": 0,
+      "n": 114
+    },
+    {
+      "confidence": 0.9,
+      "tolerable_rate": 0.02,
+      "allowed": 1,
+      "n": 194
+    },
+    {
+      "confidence": 0.95,
+      "tolerable_rate": 0.1,
+      "allowed": 0,
+      "n": 29
+    },
+    {
+      "confidence": 0.95,
+      "tolerable_rate": 0.1,
+      "allowed": 1,
+      "n": 46
+    },
+    {
+      "confidence": 0.95,
+      "tolerable_rate": 0.05,
+      "allowed": 0,
+      "n": 59
+    },
+    {
+      "confidence": 0.95,
+      "tolerable_rate": 0.05,
+      "allowed": 1,
+      "n": 93
+    },
+    {
+      "confidence": 0.95,
+      "tolerable_rate": 0.02,
+      "allowed": 0,
+      "n": 149
+    },
+    {
+      "confidence": 0.95,
+      "tolerable_rate": 0.02,
+      "allowed": 1,
+      "n": 236
+    }
+  ],
+  "chance_of_missing": [
+    {
+      "true_rate": 0.001,
+      "probability_sample_passes": 0.99597
+    },
+    {
+      "true_rate": 0.005,
+      "probability_sample_passes": 0.92061
+    },
+    {
+      "true_rate": 0.01,
+      "probability_sample_passes": 0.76162
+    },
+    {
+      "true_rate": 0.02,
+      "probability_sample_passes": 0.44271
+    },
+    {
+      "true_rate": 0.05,
+      "probability_sample_passes": 0.04998
+    },
+    {
+      "true_rate": 0.08,
+      "probability_sample_passes": 0.0039
+    },
+    {
+      "true_rate": 0.1,
+      "probability_sample_passes": 0.00063
+    }
+  ],
+  "audit_period_start": "2025-01-01",
+  "population_records": 4146,
+  "sample_records": 279,
+  "evaluation": [
+    {
+      "depot_id": "DEP-02",
+      "attribute": "signed_off",
+      "population": 1337,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 2,
+      "population_rate": 0.0015
+    },
+    {
+      "depot_id": "DEP-02",
+      "attribute": "on_time",
+      "population": 1337,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 0,
+      "population_rate": 0.0
+    },
+    {
+      "depot_id": "DEP-02",
+      "attribute": "odometer_consistent",
+      "population": 1337,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 0,
+      "population_rate": 0.0
+    },
+    {
+      "depot_id": "DEP-05",
+      "attribute": "signed_off",
+      "population": 1400,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 3,
+      "population_rate": 0.00214
+    },
+    {
+      "depot_id": "DEP-05",
+      "attribute": "on_time",
+      "population": 1400,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 1,
+      "population_rate": 0.00071
+    },
+    {
+      "depot_id": "DEP-05",
+      "attribute": "odometer_consistent",
+      "population": 1400,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 0,
+      "population_rate": 0.0
+    },
+    {
+      "depot_id": "DEP-07",
+      "attribute": "signed_off",
+      "population": 1409,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 2,
+      "population_rate": 0.00142
+    },
+    {
+      "depot_id": "DEP-07",
+      "attribute": "on_time",
+      "population": 1409,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 0,
+      "population_rate": 0.0
+    },
+    {
+      "depot_id": "DEP-07",
+      "attribute": "odometer_consistent",
+      "population": 1409,
+      "n": 93,
+      "deviations": 0,
+      "sample_rate": 0.0,
+      "upper_limit": 0.0317,
+      "supported": true,
+      "population_deviations": 0,
+      "population_rate": 0.0
+    }
+  ],
+  "sample_deviations": 0,
+  "sample_deviations_on_shared_ids": 0,
+  "tests_supported": 9,
+  "tests_total": 9,
+  "population_deviations_in_audited_depots": 8,
+  "targeted_buses": [
+    {
+      "depot_id": "DEP-05",
+      "registration": "SYN1347",
+      "propulsion": "diesel",
+      "age_years": 15.4908,
+      "defects": 54,
+      "repeats": 25,
+      "score": 0.915
+    },
+    {
+      "depot_id": "DEP-05",
+      "registration": "SYN1601",
+      "propulsion": "diesel",
+      "age_years": 15.6988,
+      "defects": 58,
+      "repeats": 26,
+      "score": 0.8877
+    },
+    {
+      "depot_id": "DEP-05",
+      "registration": "SYN1288",
+      "propulsion": "diesel",
+      "age_years": 16.8925,
+      "defects": 44,
+      "repeats": 19,
+      "score": 0.8039
+    },
+    {
+      "depot_id": "DEP-05",
+      "registration": "SYN1491",
+      "propulsion": "diesel",
+      "age_years": 19.3457,
+      "defects": 44,
+      "repeats": 16,
+      "score": 0.7904
+    },
+    {
+      "depot_id": "DEP-05",
+      "registration": "SYN1236",
+      "propulsion": "diesel",
+      "age_years": 17.3196,
+      "defects": 43,
+      "repeats": 15,
+      "score": 0.7764
+    },
+    {
+      "depot_id": "DEP-02",
+      "registration": "SYN1363",
+      "propulsion": "diesel",
+      "age_years": 17.9247,
+      "defects": 33,
+      "repeats": 6,
+      "score": 0.6171
+    },
+    {
+      "depot_id": "DEP-07",
+      "registration": "SYN1579",
+      "propulsion": "diesel",
+      "age_years": 17.0513,
+      "defects": 27,
+      "repeats": 10,
+      "score": 0.6104
+    },
+    {
+      "depot_id": "DEP-02",
+      "registration": "SYN1036",
+      "propulsion": "diesel",
+      "age_years": 18.0698,
+      "defects": 34,
+      "repeats": 9,
+      "score": 0.609
+    },
+    {
+      "depot_id": "DEP-07",
+      "registration": "SYN1338",
+      "propulsion": "diesel",
+      "age_years": 18.4695,
+      "defects": 27,
+      "repeats": 7,
+      "score": 0.6039
+    },
+    {
+      "depot_id": "DEP-02",
+      "registration": "SYN1592",
+      "propulsion": "diesel",
+      "age_years": 14.8392,
+      "defects": 33,
+      "repeats": 10,
+      "score": 0.5934
+    },
+    {
+      "depot_id": "DEP-02",
+      "registration": "SYN1087",
+      "propulsion": "diesel",
+      "age_years": 14.8172,
+      "defects": 29,
+      "repeats": 8,
+      "score": 0.5701
+    },
+    {
+      "depot_id": "DEP-02",
+      "registration": "SYN1174",
+      "propulsion": "diesel",
+      "age_years": 18.7844,
+      "defects": 24,
+      "repeats": 5,
+      "score": 0.5569
+    },
+    {
+      "depot_id": "DEP-07",
+      "registration": "SYN1380",
+      "propulsion": "diesel",
+      "age_years": 16.0958,
+      "defects": 33,
+      "repeats": 8,
+      "score": 0.5461
+    },
+    {
+      "depot_id": "DEP-07",
+      "registration": "SYN1350",
+      "propulsion": "diesel",
+      "age_years": 15.3539,
+      "defects": 29,
+      "repeats": 8,
+      "score": 0.5283
+    },
+    {
+      "depot_id": "DEP-07",
+      "registration": "SYN1515",
+      "propulsion": "diesel",
+      "age_years": 16.8323,
+      "defects": 25,
+      "repeats": 7,
+      "score": 0.5113
+    }
+  ],
+  "findings_by_rule": [
+    {
+      "category": "MAJOR",
+      "rule": "dual_operator",
+      "count": 2
+    },
+    {
+      "category": "MAJOR",
+      "rule": "inspection_overdue",
+      "count": 6
+    },
+    {
+      "category": "MAJOR",
+      "rule": "missing_after",
+      "count": 2
+    },
+    {
+      "category": "MAJOR",
+      "rule": "overdue_task",
+      "count": 18
+    },
+    {
+      "category": "MINOR",
+      "rule": "duplicate_asset_id",
+      "count": 3
+    },
+    {
+      "category": "MINOR",
+      "rule": "missing_signoff",
+      "count": 18
+    },
+    {
+      "category": "MINOR",
+      "rule": "moved_without_transfer",
+      "count": 2
+    },
+    {
+      "category": "MINOR",
+      "rule": "odometer_rollback",
+      "count": 8
+    },
+    {
+      "category": "MINOR",
+      "rule": "spare_not_returned",
+      "count": 3
+    },
+    {
+      "category": "MINOR",
+      "rule": "spares_ratio_breach",
+      "count": 2
+    },
+    {
+      "category": "MINOR",
+      "rule": "stretched_interval",
+      "count": 9
+    },
+    {
+      "category": "MINOR",
+      "rule": "transfer_no_receipt",
+      "count": 4
+    },
+    {
+      "category": "OBSERVATION",
+      "rule": "orphan_records",
+      "count": 2
+    }
+  ],
+  "findings_by_depot": [
+    {
+      "depot_id": "DEP-01",
+      "MAJOR": 8,
+      "MINOR": 11,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-02",
+      "MAJOR": 3,
+      "MINOR": 3,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-03",
+      "MAJOR": 2,
+      "MINOR": 2,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-04",
+      "MAJOR": 5,
+      "MINOR": 6,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-05",
+      "MAJOR": 3,
+      "MINOR": 5,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-06",
+      "MAJOR": 3,
+      "MINOR": 8,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-07",
+      "MAJOR": 2,
+      "MINOR": 4,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "DEP-08",
+      "MAJOR": 0,
+      "MINOR": 10,
+      "OBSERVATION": 0
+    },
+    {
+      "depot_id": "not in register",
+      "MAJOR": 2,
+      "MINOR": 0,
+      "OBSERVATION": 2
+    }
+  ],
+  "findings_total": {
+    "MAJOR": 28,
+    "MINOR": 49,
+    "OBSERVATION": 2
+  },
+  "category_meaning": {
+    "MAJOR": "A statutory or safety-critical requirement is not met, or a bus cannot be accounted for",
+    "MINOR": "A requirement of the stated regime or of record-keeping is not met; no immediate safety effect shown",
+    "OBSERVATION": "Not a non-conformity by itself; evidence that supports another finding or an improvement point"
+  }
+}

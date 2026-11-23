@@ -1,0 +1,36 @@
+{
+  "seed": 20261124,
+  "reference_date": "2025-12-31",
+  "records_from": "2024-01-01",
+  "transition_date": "2025-10-05",
+  "rows": {
+    "buses": 607,
+    "defects": 10284,
+    "depots": 8,
+    "inspections": 2339,
+    "operators": 4,
+    "packages": 14,
+    "planted_problems": 85,
+    "pm_records": 18950,
+    "pm_tasks": 6,
+    "preventive_actions": 7,
+    "register_after": 607,
+    "register_before": 607,
+    "transfers": 55
+  },
+  "planted": {
+    "DUAL_OPERATOR": 2,
+    "DUPLICATE_ASSET_ID": 3,
+    "INSPECTION_OVERDUE": 6,
+    "MISSING_AFTER": 2,
+    "MISSING_SIGNOFF": 18,
+    "MOVED_WITHOUT_TRANSFER": 2,
+    "ODOMETER_ROLLBACK": 8,
+    "OVERDUE_TASK": 20,
+    "SPARES_RATIO_BREACH": 2,
+    "SPARE_NOT_RETURNED": 3,
+    "STRETCHED_INTERVAL": 15,
+    "TRANSFER_NO_RECEIPT": 4
+  },
+  "planted_total": 85
+}

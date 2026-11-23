@@ -1,4 +1,4 @@
-"""Check that every supporting quote in data/facts.csv and data/checklist_sources.csv appears in the cached source text.
+"""Check that every supporting quote in data/facts.csv, checklist_sources.csv and plan_review_criteria.csv appears in the cached source text.
 
 Usage: python scripts/check_quotes.py --cache DIR [--record]
 
@@ -29,7 +29,7 @@ def read_csv(path: Path) -> list[dict]:
 def check(cache: Path) -> dict:
     sources = {r["source_id"]: r for r in read_csv(ROOT / "data" / "sources.csv")}
     out = {"files": {}, "missing": []}
-    for name, key in (("facts.csv", "fact_id"), ("checklist_sources.csv", "item_id")):
+    for name, key in (("facts.csv", "fact_id"), ("checklist_sources.csv", "item_id"), ("plan_review_criteria.csv", "criterion_id")):
         path = ROOT / "data" / name
         if not path.exists():
             continue

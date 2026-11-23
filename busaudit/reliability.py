@@ -6,6 +6,7 @@ generator's assumptions coming back out. They demonstrate the calculation; they 
 from __future__ import annotations
 
 from datetime import date, timedelta
+from math import ceil
 
 import pandas as pd
 
@@ -37,9 +38,7 @@ def exposure(buses: pd.DataFrame, start: date = C.WINDOW_START, end: date = C.RE
         seg = max(start, ins)
         while seg <= end:
             age = age_on(ins, seg)
-            seg_end = min(end, ins + timedelta(days=int((age + 1) * 365.25) - 1))
-            if seg_end < seg:
-                seg_end = seg
+            seg_end = min(end, ins + timedelta(days=ceil((age + 1) * 365.25) - 1))   # last day at this age
             days = (seg_end - seg).days + 1
             rows.append({"registration": b.registration, "asset_id": norm_id(b.asset_id), "propulsion": b.propulsion,
                          "age": age, "age_band": age_band(age), "days": days,

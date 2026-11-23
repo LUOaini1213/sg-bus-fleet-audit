@@ -1,0 +1,13 @@
+criterion_id,practice,source_id,quote,check
+PR01,A complete inventory of the assets,S22,An inventory of the number and type of capital assets.,inventory_complete
+PR02,A condition assessment of the inventoried assets,S22,A condition assessment of those inventoried assets for which a provider has direct capital responsibility.,condition_recorded
+PR03,Investment needs ranked in order of priority and year,S22,A provider must rank projects to improve or manage the state of good repair of capital assets in order of priority and anticipated project year.,prioritisation
+PR04,Use of the asset does not pose an identified unacceptable safety risk,S22,The use of the asset in its current condition does not pose an identified unacceptable safety risk; and,safety_tasks_current
+PR05,Quantified performance targets,S22,"Performance target means a quantifiable level of performance or condition, expressed as a value for the measure, to",targets_stated
+PR06,Scheduled maintenance over the life cycle is carried out,S22,"The life-cycle investment needs of the asset have been met or recovered, including all scheduled maintenance, rehabilitation, and replacements.",scheduled_work_done
+PR07,A regime that tightens for older buses,S14,LTA is working with the bus operators to enhance the bus inspection regime for older buses,age_related_regime
+PR08,Competence for high-voltage work is evidenced,S17,All bus depot technicians handling high voltage maintenance of electric buses are required to obtain the National EV Specialist Safety (NESS-BUS) certification.,hv_competence_recorded
+PR09,"Cost, performance and risk managed together",S25,"drives continual improvement and ongoing value creation by managing asset-related cost, performance and risk.",cost_performance_risk
+PR10,Asset data treated as something to be managed,S25,Data has become a crucial component of asset management.,data_quality_measured
+PR11,All servicing and repair actions recorded,S24,"All servicing, preventive maintenance, and repair actions shall be recorded and reported.",records_complete
+PR12,Tasks specific to electric buses,S03,"LTA placed greater emphasis on the proposal’s quality, particularly in electric bus operations and maintenance capabilities.",electric_tasks

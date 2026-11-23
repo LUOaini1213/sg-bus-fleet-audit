@@ -1,0 +1,96 @@
+{
+  "fleet": {
+    "km": 81293041.8,
+    "defects": 10284,
+    "in_service_failures": 2517,
+    "mdbf_km": 32297.593,
+    "repeat_defects": 2047,
+    "repeat_rate": 0.199
+  },
+  "by_age_band": [
+    {
+      "age_band": "under 1",
+      "km": 4451507.1,
+      "defects": 640,
+      "in_service_failures": 172,
+      "repeat_defects": 120,
+      "mdbf_km": 25880.855,
+      "defects_per_100k_km": 14.377,
+      "repeat_rate": 0.188
+    },
+    {
+      "age_band": "1 to 4",
+      "km": 12753568.8,
+      "defects": 1278,
+      "in_service_failures": 294,
+      "repeat_defects": 237,
+      "mdbf_km": 43379.486,
+      "defects_per_100k_km": 10.021,
+      "repeat_rate": 0.185
+    },
+    {
+      "age_band": "5 to 9",
+      "km": 32045943.6,
+      "defects": 3182,
+      "in_service_failures": 799,
+      "repeat_defects": 563,
+      "mdbf_km": 40107.564,
+      "defects_per_100k_km": 9.93,
+      "repeat_rate": 0.177
+    },
+    {
+      "age_band": "10 to 13",
+      "km": 19941067.8,
+      "defects": 2852,
+      "in_service_failures": 682,
+      "repeat_defects": 560,
+      "mdbf_km": 29239.102,
+      "defects_per_100k_km": 14.302,
+      "repeat_rate": 0.196
+    },
+    {
+      "age_band": "14 and over",
+      "km": 12100954.5,
+      "defects": 2332,
+      "in_service_failures": 570,
+      "repeat_defects": 567,
+      "mdbf_km": 21229.745,
+      "defects_per_100k_km": 19.271,
+      "repeat_rate": 0.243
+    }
+  ],
+  "by_propulsion": [
+    {
+      "propulsion": "diesel",
+      "km": 78596388.0,
+      "defects": 10038,
+      "in_service_failures": 2457,
+      "repeat_defects": 2009,
+      "mdbf_km": 31988.762,
+      "defects_per_100k_km": 12.772,
+      "repeat_rate": 0.2
+    },
+    {
+      "propulsion": "electric",
+      "km": 1954542.6,
+      "defects": 204,
+      "in_service_failures": 52,
+      "repeat_defects": 33,
+      "mdbf_km": 37587.358,
+      "defects_per_100k_km": 10.437,
+      "repeat_rate": 0.162
+    },
+    {
+      "propulsion": "hybrid",
+      "km": 742111.2,
+      "defects": 42,
+      "in_service_failures": 8,
+      "repeat_defects": 5,
+      "mdbf_km": 92763.9,
+      "defects_per_100k_km": 5.66,
+      "repeat_rate": 0.119
+    }
+  ],
+  "repeat_window_days": 30,
+  "note": "Defect rates by age, propulsion and depot were set in the generator; these figures return those inputs"
+}

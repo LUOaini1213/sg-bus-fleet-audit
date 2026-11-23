@@ -1,0 +1,93 @@
+{
+  "criteria": [
+    {
+      "criterion_id": "PR01",
+      "practice": "A complete inventory of the assets",
+      "source_id": "S22",
+      "result": "GAP",
+      "evidence": "10 of 607 buses are not accounted for across the transition and 3 asset IDs are shared by two buses"
+    },
+    {
+      "criterion_id": "PR02",
+      "practice": "A condition assessment of the inventoried assets",
+      "source_id": "S22",
+      "result": "GAP",
+      "evidence": "The register holds no condition rating; defect history is the only condition evidence"
+    },
+    {
+      "criterion_id": "PR03",
+      "practice": "Investment needs ranked in order of priority and year",
+      "source_id": "S22",
+      "result": "GAP",
+      "evidence": "The stylised plan has no ranking of renewal or overhaul work"
+    },
+    {
+      "criterion_id": "PR04",
+      "practice": "Use of the asset does not pose an identified unacceptable safety risk",
+      "source_id": "S22",
+      "result": "PARTLY",
+      "evidence": "Every propulsion type has safety-critical tasks (T01, T04, T05); 18 safety-critical tasks are overdue beyond the grace allowance"
+    },
+    {
+      "criterion_id": "PR05",
+      "practice": "Quantified performance targets",
+      "source_id": "S22",
+      "result": "GAP",
+      "evidence": "The plan lists tasks and intervals but no reliability or condition target"
+    },
+    {
+      "criterion_id": "PR06",
+      "practice": "Scheduled maintenance over the life cycle is carried out",
+      "source_id": "S22",
+      "result": "PARTLY",
+      "evidence": "18 of 2475 bus-task pairs are overdue and 9 of 18950 completions were later than the interval plus grace"
+    },
+    {
+      "criterion_id": "PR07",
+      "practice": "A regime that tightens for older buses",
+      "source_id": "S14",
+      "result": "GAP",
+      "evidence": "Intervals are the same at every age, while the synthetic defect rate for buses of 14 years and over is 1.9 times that of buses of 5 to 9 years (a ratio put in by the generator)"
+    },
+    {
+      "criterion_id": "PR08",
+      "practice": "Competence for high-voltage work is evidenced",
+      "source_id": "S17",
+      "result": "GAP",
+      "evidence": "Records name the technician but do not show a high-voltage certification for T05 and T06"
+    },
+    {
+      "criterion_id": "PR09",
+      "practice": "Cost, performance and risk managed together",
+      "source_id": "S25",
+      "result": "PARTLY",
+      "evidence": "Tasks carry a safety-critical flag (risk) and defects are logged (performance); no cost is recorded"
+    },
+    {
+      "criterion_id": "PR10",
+      "practice": "Asset data treated as something to be managed",
+      "source_id": "S25",
+      "result": "MET",
+      "evidence": "Ten data rules and a transfer reconciliation run on every record; 143 rows flagged in this data set"
+    },
+    {
+      "criterion_id": "PR11",
+      "practice": "All servicing and repair actions recorded",
+      "source_id": "S24",
+      "result": "PARTLY",
+      "evidence": "18 of 18950 records lack a sign-off"
+    },
+    {
+      "criterion_id": "PR12",
+      "practice": "Tasks specific to electric buses",
+      "source_id": "S03",
+      "result": "MET",
+      "evidence": "High-voltage battery and isolation check (T05) and charging interface inspection (T06) apply to electric buses"
+    }
+  ],
+  "counts": {
+    "MET": 2,
+    "PARTLY": 4,
+    "GAP": 6
+  }
+}
