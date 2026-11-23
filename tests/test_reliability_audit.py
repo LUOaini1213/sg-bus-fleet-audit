@@ -209,3 +209,34 @@ def test_tracker_status():
             {"due_date": "2025-12-31", "closed_date": "", "effectiveness_checked": "N"},       # due today: not overdue
             {"due_date": "2026-01-31", "closed_date": "", "effectiveness_checked": "Y"}]       # open: cannot be verified
     assert FT.tracker_status(acts, date(2025, 12, 31)) == {"total": 5, "open": 3, "overdue": 1, "closed": 2, "verified": 1}
+
+
+# ---- added after the first mutation run ----------------------------------------------------------------------------
+
+def test_coverage_rule_leaves_the_selection_alone_when_an_electric_depot_already_leads():
+    f = FACTORS.assign(propulsion=["diesel", "diesel", "diesel", "diesel", "electric", "electric"])   # D3 is electric
+    r = A.depot_risk(f)
+    assert r["depot_id"].iloc[0] == "D3"
+    assert A.select_depots(r, 2) == r["depot_id"].head(2).tolist()
+    assert len(set(A.select_depots(r, 2))) == 2
+
+
+def test_each_depot_gets_its_own_random_draw():
+    s = A.draw_sample(records(), 20, seed=3)
+    pos = {d: sorted(int(x.split("-")[1]) for x in g["record_id"]) for d, g in s.groupby("depot_id")}
+    assert pos["D1"] != pos["D2"]
+
+
+def test_each_attribute_is_tested_by_its_own_rule():
+    cols = ["record_id", "asset_id", "task_code", "done_date", "odometer_km", "depot_id", "technician_id", "supervisor_id"]
+    pm = pd.DataFrame([
+        ["PM-1", "A", "T01", "2025-01-01", 100, "D1", "t", "s"],
+        ["PM-2", "A", "T01", "2025-03-01", 200, "D1", "t", "s"],     # 59 days: late, nothing else wrong
+        ["PM-3", "A", "T01", "2025-03-20", 150, "D1", "t", "s"],     # on time, odometer below the last reading
+        ["PM-4", "A", "T01", "2025-04-10", 300, "D1", " ", "s"]],    # on time, no technician sign-off
+        columns=cols)
+    d = A.deviations(pm, {"T01": 40}).set_index("record_id")[["signed_off", "on_time", "odometer_consistent"]]
+    assert d.loc["PM-1"].tolist() == [False, False, False]
+    assert d.loc["PM-2"].tolist() == [False, True, False]
+    assert d.loc["PM-3"].tolist() == [False, False, True]
+    assert d.loc["PM-4"].tolist() == [True, False, False]

@@ -182,3 +182,27 @@ def test_score_counts_hits_misses_and_false_alarms():
     od = s["odometer_rollback"]
     assert (od["hits"], od["false_alarms"], od["false_alarms_from_duplicate_ids"], od["false_alarms_other"]) == (1, 2, 1, 1)
     assert (s["duplicate_asset_id"]["planted"], s["duplicate_asset_id"]["hits"], s["duplicate_asset_id"]["false_alarms"]) == (1, 1, 0)
+
+
+# ---- added after the first mutation run: cases the suite did not pin down ------------------------------------------
+
+def test_odometer_order_follows_dates_when_a_record_was_keyed_in_late():
+    # PM-2 was entered before PM-7 but describes a later visit; by date the readings rise, so nothing is wrong
+    d = pm([["PM-2", "A", "T01", "2025-03-01", 3000, "D", "t", "s"],
+            ["PM-7", "A", "T01", "2025-01-01", 1000, "D", "t", "s"]])
+    assert V.odometer_rollbacks(d).empty
+
+
+def test_stretched_interval_is_measured_within_one_task_only():
+    # a different task done 59 days after the safety check is not a late safety check
+    d = pm([["PM-1", "A", "T01", "2025-01-01", 1, "D", "t", "s"],
+            ["PM-2", "A", "T02", "2025-03-01", 2, "D", "t", "s"]])
+    assert V.stretched_intervals(d, {"T01": 40, "T02": 40}, grace=0.10).empty
+
+
+def test_bus_never_inspected_is_overdue_from_its_in_service_date():
+    none = pd.DataFrame(columns=["inspection_id", "asset_id", "inspection_date", "result"])
+    out = V.overdue_inspections(none, BUSES, ref_date=REF, interval_days=183)
+    got = dict(zip(out["asset_id"], out["days_since"]))
+    assert got == {"A": 4017, "E": 213}          # A in service 2015-01-01; B (30 days) is not yet due
+    assert out[out["asset_id"] == "A"]["last_inspection"].iloc[0] == "2015-01-01"

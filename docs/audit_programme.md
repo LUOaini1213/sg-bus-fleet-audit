@@ -20,24 +20,24 @@ Depots are ranked by a weighted sum of four factors, each scaled from 0 to 1 acr
 | 6 | DEP-08 | 47 | 9.6 | 0.0% | 10.9 | 16.6% | 0.206 |
 | 7 | DEP-06 | 128 | 8.2 | 18.8% | 11.5 | 15.7% | 0.160 |
 
-The three highest scores are DEP-05, DEP-07, DEP-01. None of them runs electric buses, so a coverage rule replaces the third with the highest-ranked depot that does: **DEP-05, DEP-07, DEP-02** are audited. The generator gave DEP-05 a higher defect rate on purpose; the ranking finding it shows the scoring works, nothing more.
+The 3 highest scores are DEP-05, DEP-07, DEP-01. None of them runs electric buses, so a coverage rule replaces the last with the highest-ranked depot that does: **DEP-05, DEP-07, DEP-02** are audited. The generator gave DEP-05 a higher defect rate on purpose; the ranking finding it shows the scoring works, nothing more.
 
 Within each audited depot, five buses are also picked for hands-on inspection by a bus-level score (age, defect rate, repeat defects). That list is judgemental: it says where to look first and supports no statistical conclusion.
 
 | Depot | Bus (synthetic) | Propulsion | Age (years) | Defects | Repeats |
 |---|---|---|---|---|---|
+| DEP-02 | SYN1363 | diesel | 17.9 | 33 | 6 |
+| DEP-02 | SYN1036 | diesel | 18.1 | 34 | 9 |
+| DEP-02 | SYN1592 | diesel | 14.8 | 33 | 10 |
+| DEP-02 | SYN1087 | diesel | 14.8 | 29 | 8 |
+| DEP-02 | SYN1174 | diesel | 18.8 | 24 | 5 |
 | DEP-05 | SYN1347 | diesel | 15.5 | 54 | 25 |
 | DEP-05 | SYN1601 | diesel | 15.7 | 58 | 26 |
 | DEP-05 | SYN1288 | diesel | 16.9 | 44 | 19 |
 | DEP-05 | SYN1491 | diesel | 19.3 | 44 | 16 |
 | DEP-05 | SYN1236 | diesel | 17.3 | 43 | 15 |
-| DEP-02 | SYN1363 | diesel | 17.9 | 33 | 6 |
 | DEP-07 | SYN1579 | diesel | 17.1 | 27 | 10 |
-| DEP-02 | SYN1036 | diesel | 18.1 | 34 | 9 |
 | DEP-07 | SYN1338 | diesel | 18.5 | 27 | 7 |
-| DEP-02 | SYN1592 | diesel | 14.8 | 33 | 10 |
-| DEP-02 | SYN1087 | diesel | 14.8 | 29 | 8 |
-| DEP-02 | SYN1174 | diesel | 18.8 | 24 | 5 |
 | DEP-07 | SYN1380 | diesel | 16.1 | 33 | 8 |
 | DEP-07 | SYN1350 | diesel | 15.4 | 29 | 8 |
 | DEP-07 | SYN1515 | diesel | 16.8 | 25 | 7 |

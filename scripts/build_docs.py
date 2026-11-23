@@ -20,6 +20,13 @@ SHORT = ("> Personal portfolio project, built with AI assistance; independent of
          "All fleet records are SYNTHETIC and the problems in them were planted.\n")
 
 
+ABBREVIATIONS = ("Abbreviations that appear inside quotes: AC and DC, alternating and direct current; BCM, Bus Contracting Model; "
+                 "CCTV, closed-circuit television; EV, electric vehicle; EVCA, Electric Vehicles Charging Act 2022; "
+                 "LTA, Land Transport Authority; OEM, original equipment manufacturer; OTA, over-the-air (software update); "
+                 "REESS, rechargeable energy storage system (the traction battery); TR 25, Technical Reference 25, Singapore's "
+                 "electric-vehicle charging standard; UNECE, United Nations Economic Commission for Europe.\n")
+
+
 def J(name: str) -> dict:
     return json.loads((ROOT / "results" / f"{name}.json").read_text(encoding="utf-8"))
 
@@ -63,7 +70,8 @@ def fact_sheet() -> str:
            f"{f['facts']} statements, each with its as-of date, source and a supporting quote. "
            f"**{f['verified']} are VERIFIED**: the quote was found in the page or PDF saved on the access date "
            f"(24 November 2026; see `results/facts_check.json`). **{f['unverified']} are UNVERIFIED**: either no official "
-           "source was found, or the statement says that something is not public. Nothing here comes from memory.\n"]
+           "source was found, or the statement says that something is not public. Nothing here comes from memory.\n",
+           ABBREVIATIONS]
     topics = []
     for r in facts:
         if r["topic"] not in topics:
@@ -147,14 +155,16 @@ def audit_programme() -> str:
            table(["Rank", "Depot", "Buses", "Mean age (years)", "Electric share", "Defects per 100,000 km", "Repeat-defect share", "Score"],
                  [[r["rank"], r["depot_id"], r["buses"], f"{r['mean_age']:.1f}", pct(r["electric_share"]), f"{r['defects_per_100k_km']:.1f}",
                    pct(r["repeat_rate"]), f"{r['score']:.3f}"] for r in a["depot_risk"]]),
-           f"The three highest scores are {', '.join(a['top_by_score_only'])}. None of them runs electric buses, so a coverage "
-           f"rule replaces the third with the highest-ranked depot that does: **{', '.join(a['selected_depots'])}** are audited. "
-           "The generator gave DEP-05 a higher defect rate on purpose; the ranking finding it shows the scoring works, nothing more.\n",
+           f"The {len(a['top_by_score_only'])} highest scores are {', '.join(a['top_by_score_only'])}. "
+           + ("At least one of them runs electric buses, so they are the depots audited. " if a["top_by_score_only"] == a["selected_depots"] else
+              "None of them runs electric buses, so a coverage rule replaces the last with the highest-ranked depot that does: "
+              f"**{', '.join(a['selected_depots'])}** are audited. ")
+           + "The generator gave DEP-05 a higher defect rate on purpose; the ranking finding it shows the scoring works, nothing more.\n",
            "Within each audited depot, five buses are also picked for hands-on inspection by a bus-level score (age, "
            "defect rate, repeat defects). That list is judgemental: it says where to look first and supports no statistical conclusion.\n",
            table(["Depot", "Bus (synthetic)", "Propulsion", "Age (years)", "Defects", "Repeats"],
                  [[r["depot_id"], r["registration"], r["propulsion"], f"{r['age_years']:.1f}", r["defects"], r["repeats"]]
-                  for r in a["targeted_buses"]]),
+                  for r in sorted(a["targeted_buses"], key=lambda x: (x["depot_id"], -x["score"]))]),
            "## 2. Attribute sampling\n",
            "A sampled record either meets an attribute or deviates from it. The sample size is the smallest number of "
            "records such that, if the true deviation rate were as high as the tolerable rate, the sample would show more "
@@ -368,7 +378,8 @@ def ebus_checklists() -> str:
            "Limits of the sources: UN Regulation No. 100 was read in Revision 2 (02 series); a later series exists and may "
            "differ. The United States rules on bus testing and on pre-award and post-delivery audits (S23, S24) are used as "
            "published practice for inspecting a first vehicle, not as requirements in Singapore. Charging standard TR 25 "
-           "and UN Regulations No. 155 and 156 were not read; only official statements that they apply were.\n"]
+           "and UN Regulations No. 155 and 156 were not read; only official statements that they apply were.\n",
+           ABBREVIATIONS]
     for code, title in (("SPEC", "Specification checklist"), ("FAI", "First-article inspection checklist")):
         out.append(f"## {title}\n")
         body = []
@@ -460,9 +471,9 @@ def readme() -> str:
            "the buses, dates and numbers are not real.\n",
            "## Validation: detection against the planted problems\n",
            detection_table(v),
-           f"- **Misses.** {t['misses']} of {t['planted']}. Every one is a task planted between 2% and 10% late. The rule allows a 10% grace, "
-           "so it cannot report them; a regime with a grace allowance accepts exactly this. No miss is unexplained "
-           f"({t['misses_unexplained']}).",
+           f"- **Misses.** {t['misses']} of {t['planted']}. {t['misses_within_grace']} of them are planted late tasks that run no more than 10% over "
+           "their interval. The rule allows a 10% grace, so it cannot report them; a regime with a grace allowance accepts "
+           f"exactly this. Misses with no such explanation: {t['misses_unexplained']}.",
            f"- **False alarms.** {t['false_alarms']}, all on the odometer check. When two buses share an asset ID their readings "
            "interleave and look like roll-backs. Fix identity first, then read the other checks: with shared IDs set aside the "
            f"check flags {o['flags']} records, the {o['hits']} planted ones.",
@@ -485,8 +496,8 @@ def readme() -> str:
            f"Spares: {sum(1 for s in r['spares'] if s['breach'])} of {len(r['spares'])} packages are outside the ILLUSTRATIVE band "
            f"({pct(r['spares_band'][0], 0)} to {pct(r['spares_band'][1], 0)} of scheduled buses): "
            + "; ".join(f"{s['package_id']} at {pct(s['ratio'])} ({s['spares']} spares for {s['scheduled']} scheduled)" for s in r["spares"] if s["breach"])
-           + f". {r['spare_rows_listed_twice']} spare bus(es) are counted twice because they are listed under two operators, and "
-           f"{r['spares_missing_after']} of the missing buses were spares, so the record errors also move these ratios.\n",
+           + ". The record errors also move these ratios. Spare buses counted twice because they are listed under two operators: "
+           f"{r['spare_rows_listed_twice']}. Spares among the buses missing after the transition: {r['spares_missing_after']}.\n",
            "## Audit programme\n",
            f"Depots are ranked on age, electric share, defect rate and repeat defects; {', '.join(a['selected_depots'])} are audited "
            f"(by risk score, with a rule that at least one depot running electric buses is covered). Sample sizes, the chance of missing a "
@@ -552,7 +563,12 @@ def readme() -> str:
                    f"Final: **{la['killed']} of {la['total']}** after adding tests for the survivors"
                    + (f"; {len(mut['equivalent'])} judged equivalent and documented." if mut["equivalent"] else "."))
         if fi["survivors"]:
-            out.append("  First-run survivors: " + "; ".join(f"`{s['original']}` → `{s['mutation']}`" for s in fi["survivors"]) + ".")
+            out.append(f"  The {len(fi['survivors'])} first-run survivors showed real gaps in the tests, among them: record order taken "
+                       "from the record number instead of the date, intervals measured across different tasks, a bus never "
+                       "inspected, and rounding of the number of deviants in a small population. Each is listed in "
+                       "`results/mutation.json` and now has a test.")
+        out.append("- **A bug the tests caught.** A hand-worked case for the distance-by-age split showed a one-day slice being "
+                   "created at each anniversary. The split was corrected and the data regenerated; every result here was produced after the fix.")
     out += ["- **Continuous integration.** `.github/workflows/ci.yml` regenerates the data, results, workbook and documents offline, fails on any drift, and runs the tests and the mutants.\n",
             "## Licence and attribution\n",
             "Code and synthetic data: MIT, see [LICENSE](LICENSE). Quotes belong to their publishers and are reproduced briefly "

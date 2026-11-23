@@ -10,6 +10,8 @@ Specification: 25 lines, 19 sourced, 6 assumptions. First-article inspection: 20
 
 Limits of the sources: UN Regulation No. 100 was read in Revision 2 (02 series); a later series exists and may differ. The United States rules on bus testing and on pre-award and post-delivery audits (S23, S24) are used as published practice for inspecting a first vehicle, not as requirements in Singapore. Charging standard TR 25 and UN Regulations No. 155 and 156 were not read; only official statements that they apply were.
 
+Abbreviations that appear inside quotes: AC and DC, alternating and direct current; BCM, Bus Contracting Model; CCTV, closed-circuit television; EV, electric vehicle; EVCA, Electric Vehicles Charging Act 2022; LTA, Land Transport Authority; OEM, original equipment manufacturer; OTA, over-the-air (software update); REESS, rechargeable energy storage system (the traction battery); TR 25, Technical Reference 25, Singapore's electric-vehicle charging standard; UNECE, United Nations Economic Commission for Europe.
+
 ## Specification checklist
 
 | ID | Group | Line | Source and quote |

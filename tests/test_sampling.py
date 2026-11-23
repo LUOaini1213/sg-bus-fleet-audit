@@ -85,3 +85,11 @@ def test_evaluate_conclusion():
     assert ok["supported"] is True and ok["sample_rate"] == pytest.approx(1 / 93) and ok["upper_limit"] < 0.05
     bad = S.evaluate(93, 2, 0.95, 0.05)
     assert bad["supported"] is False and bad["upper_limit"] > 0.05 and bad["deviations"] == 2 and bad["n"] == 93
+
+
+def test_finite_population_rounds_the_number_of_deviants_up():
+    # 5% of 30 records is 1.5: the tolerable rate is exceeded from 2 deviants, not 1, so 2 is what the sample must detect
+    n = S.sample_size_finite(0.95, 0.05, 30)
+    assert S.hypergeom_cdf(0, 30, 2, n) <= 0.05 < S.hypergeom_cdf(0, 30, 2, n - 1)
+    assert n == 23                                                   # C(28,23)/C(30,23) = 42/870 = 0.048
+    assert n < 29                                                    # with a single deviant it would take 29 of 30

@@ -6,6 +6,8 @@
 
 37 statements, each with its as-of date, source and a supporting quote. **31 are VERIFIED**: the quote was found in the page or PDF saved on the access date (24 November 2026; see `results/facts_check.json`). **6 are UNVERIFIED**: either no official source was found, or the statement says that something is not public. Nothing here comes from memory.
 
+Abbreviations that appear inside quotes: AC and DC, alternating and direct current; BCM, Bus Contracting Model; CCTV, closed-circuit television; EV, electric vehicle; EVCA, Electric Vehicles Charging Act 2022; LTA, Land Transport Authority; OEM, original equipment manufacturer; OTA, over-the-air (software update); REESS, rechargeable energy storage system (the traction battery); TR 25, Technical Reference 25, Singapore's electric-vehicle charging standard; UNECE, United Nations Economic Commission for Europe.
+
 ## Bus Contracting Model
 
 - **F01 (VERIFIED).** The Government owns the bus assets, infrastructure and systems; LTA plans the services. *As of 2024-04-24.*

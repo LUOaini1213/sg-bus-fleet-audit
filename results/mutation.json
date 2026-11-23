@@ -1,0 +1,67 @@
+{
+  "n_mutants": 79,
+  "tests_collected": 92,
+  "equivalent": [],
+  "files": [
+    "busaudit/audit.py",
+    "busaudit/faulttree.py",
+    "busaudit/generate.py",
+    "busaudit/reconcile.py",
+    "busaudit/reliability.py",
+    "busaudit/sampling.py",
+    "busaudit/validate.py"
+  ],
+  "first": {
+    "total": 79,
+    "killed": 72,
+    "survivors": [
+      {
+        "id": 5,
+        "file": "busaudit/validate.py",
+        "original": "return d.sort_values([\"asset_id\", \"done\", \"record_id\"], kind=\"stable\")",
+        "mutation": "return d.sort_values([\"asset_id\", \"record_id\"], kind=\"stable\")"
+      },
+      {
+        "id": 10,
+        "file": "busaudit/validate.py",
+        "original": "gap = d.groupby([\"asset_id\", \"task_code\"])[\"done\"].diff().dt.days",
+        "mutation": "gap = d.groupby([\"asset_id\"])[\"done\"].diff().dt.days"
+      },
+      {
+        "id": 15,
+        "file": "busaudit/validate.py",
+        "original": "base = pd.Timestamp(b.in_service_date)",
+        "mutation": "base = ref"
+      },
+      {
+        "id": 45,
+        "file": "busaudit/sampling.py",
+        "original": "deviants = ceil(tolerable_rate * population - EPS)",
+        "mutation": "deviants = int(tolerable_rate * population)"
+      },
+      {
+        "id": 62,
+        "file": "busaudit/audit.py",
+        "original": "if require_electric and not (r.head(k)[\"electric_share\"] > 0).any():",
+        "mutation": "if require_electric:"
+      },
+      {
+        "id": 67,
+        "file": "busaudit/audit.py",
+        "original": "rng = np.random.default_rng(seed + k)",
+        "mutation": "rng = np.random.default_rng(seed)"
+      },
+      {
+        "id": 70,
+        "file": "busaudit/audit.py",
+        "original": "out[\"on_time\"] = pm[\"record_id\"].isin(stretched_intervals(pm, intervals)[\"record_id\"])",
+        "mutation": "out[\"on_time\"] = pm[\"record_id\"].isin(odometer_rollbacks(pm)[\"record_id\"])"
+      }
+    ]
+  },
+  "final": {
+    "total": 79,
+    "killed": 79,
+    "survivors": []
+  }
+}

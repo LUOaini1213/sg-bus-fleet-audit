@@ -70,7 +70,7 @@ The records cover 2024-01-01 to 2025-12-31: 18,950 maintenance records against s
 | Bus missing after the transition | 2 | 2 | 0 | 0 |
 | **Total** | 85 | 77 | 8 | 59 |
 
-- **Misses.** 8 of 85. Every one is a task planted between 2% and 10% late. The rule allows a 10% grace, so it cannot report them; a regime with a grace allowance accepts exactly this. No miss is unexplained (0).
+- **Misses.** 8 of 85. 8 of them are planted late tasks that run no more than 10% over their interval. The rule allows a 10% grace, so it cannot report them; a regime with a grace allowance accepts exactly this. Misses with no such explanation: 0.
 - **False alarms.** 59, all on the odometer check. When two buses share an asset ID their readings interleave and look like roll-backs. Fix identity first, then read the other checks: with shared IDs set aside the check flags 8 records, the 8 planted ones.
 - **Corroboration.** Maintenance records exist for 2 asset IDs that are absent from the register after the transition; they are the 2 missing buses exactly.
 - **How far to trust a score like this.** The author wrote both the generator and the rules, so a high hit rate was to be expected; it shows the rules do what they say, not that they would catch faults nobody thought to plant. The mutation tests below are the stronger evidence that the rules are pinned down.
@@ -101,7 +101,7 @@ Roll-forward by operator (opening rows, less buses released to another operator,
 
 2 of 4 operators show no difference. Operator A is one of them (difference 0), although 2 buses that left it have no transfer record and 2 are still listed under it. Offsetting errors hide in totals; the bus-by-bus classification is the control.
 
-Spares: 2 of 14 packages are outside the ILLUSTRATIVE band (7% to 13% of scheduled buses): PKG-05 at 20.0% (8 spares for 40 scheduled); PKG-13 at 0.0% (0 spares for 39 scheduled). 1 spare bus(es) are counted twice because they are listed under two operators, and 1 of the missing buses were spares, so the record errors also move these ratios.
+Spares: 2 of 14 packages are outside the ILLUSTRATIVE band (7% to 13% of scheduled buses): PKG-05 at 20.0% (8 spares for 40 scheduled); PKG-13 at 0.0% (0 spares for 39 scheduled). The record errors also move these ratios. Spare buses counted twice because they are listed under two operators: 1. Spares among the buses missing after the transition: 1.
 
 ## Audit programme
 
@@ -173,6 +173,10 @@ Everything runs offline. The sources are listed with their hashes in `data/sourc
 
 ## Engineering checks
 
+- **Tests.** 92 pytest tests: hand-worked cases for every rule, the reconciliation, the sampling arithmetic, the reliability measures and the fault tree; regeneration of the synthetic files from the seed; workbook formulas recalculated and compared with Python; generated documents compared with `results/*.json`.
+- **Mutation testing.** 79 hand-written bugs planted one at a time in the rules, reconciliation, sampling, reliability, audit and fault-tree code (`scripts/mutate.py`). First run: **72 of 79** caught. Final: **79 of 79** after adding tests for the survivors.
+  The 7 first-run survivors showed real gaps in the tests, among them: record order taken from the record number instead of the date, intervals measured across different tasks, a bus never inspected, and rounding of the number of deviants in a small population. Each is listed in `results/mutation.json` and now has a test.
+- **A bug the tests caught.** A hand-worked case for the distance-by-age split showed a one-day slice being created at each anniversary. The split was corrected and the data regenerated; every result here was produced after the fix.
 - **Continuous integration.** `.github/workflows/ci.yml` regenerates the data, results, workbook and documents offline, fails on any drift, and runs the tests and the mutants.
 
 ## Licence and attribution
