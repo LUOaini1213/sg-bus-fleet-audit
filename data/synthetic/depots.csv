@@ -1,0 +1,9 @@
+depot_id,operator_id,has_charging
+DEP-01,OP-A,N
+DEP-02,OP-A,Y
+DEP-03,OP-A,N
+DEP-04,OP-B,N
+DEP-05,OP-B,N
+DEP-06,OP-C,Y
+DEP-07,OP-D,N
+DEP-08,OP-C,Y

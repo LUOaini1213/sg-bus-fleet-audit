@@ -1,0 +1,86 @@
+problem_id,type,table,asset_id,registration,task_code,record_id,package_id,magnitude,note
+P001,OVERDUE_TASK,pm_records,BUS-0045,SYN1298,T01,,,1.238,days since last completion divided by the interval
+P002,OVERDUE_TASK,pm_records,BUS-0076,SYN1532,T01,,,1.429,days since last completion divided by the interval
+P003,OVERDUE_TASK,pm_records,BUS-0079,SYN1155,T01,,,1.357,days since last completion divided by the interval
+P004,OVERDUE_TASK,pm_records,BUS-0102,SYN1378,T01,,,1.738,days since last completion divided by the interval
+P005,OVERDUE_TASK,pm_records,BUS-0104,SYN1412,T01,,,1.429,days since last completion divided by the interval
+P006,OVERDUE_TASK,pm_records,BUS-0116,SYN1108,T01,,,1.762,days since last completion divided by the interval
+P007,OVERDUE_TASK,pm_records,BUS-0119,SYN1112,T01,,,1.833,days since last completion divided by the interval
+P008,OVERDUE_TASK,pm_records,BUS-0132,SYN1174,T01,,,1.833,days since last completion divided by the interval
+P009,OVERDUE_TASK,pm_records,BUS-0168,SYN1560,T01,,,1.905,days since last completion divided by the interval
+P010,OVERDUE_TASK,pm_records,BUS-0170,SYN1169,T01,,,1.595,days since last completion divided by the interval
+P011,OVERDUE_TASK,pm_records,BUS-0369,SYN1039,T01,,,1.524,days since last completion divided by the interval
+P012,OVERDUE_TASK,pm_records,BUS-0391,SYN1444,T01,,,1.381,days since last completion divided by the interval
+P013,OVERDUE_TASK,pm_records,BUS-0425,SYN1345,T01,,,1.595,days since last completion divided by the interval
+P014,OVERDUE_TASK,pm_records,BUS-0427,SYN1583,T01,,,1.81,days since last completion divided by the interval
+P015,OVERDUE_TASK,pm_records,BUS-0428,SYN1170,T01,,,1.762,days since last completion divided by the interval
+P016,OVERDUE_TASK,pm_records,BUS-0453,SYN1202,T01,,,1.5,days since last completion divided by the interval
+P017,OVERDUE_TASK,pm_records,BUS-0518,SYN1151,T01,,,2.024,days since last completion divided by the interval
+P018,OVERDUE_TASK,pm_records,BUS-0521,SYN1018,T01,,,1.429,days since last completion divided by the interval
+P019,OVERDUE_TASK,pm_records,BUS-0523,SYN1478,T01,,,1.048,days since last completion divided by the interval
+P020,OVERDUE_TASK,pm_records,BUS-0566,SYN1438,T01,,,1.095,days since last completion divided by the interval
+P021,STRETCHED_INTERVAL,pm_records,BUS-0037,SYN1090,T01,PM-010037,,1.452,gap since the previous completion divided by the interval
+P022,STRETCHED_INTERVAL,pm_records,BUS-0101,SYN1363,T01,PM-002418,,1.095,gap since the previous completion divided by the interval
+P023,STRETCHED_INTERVAL,pm_records,BUS-0114,SYN1465,T01,PM-016472,,1.238,gap since the previous completion divided by the interval
+P024,STRETCHED_INTERVAL,pm_records,BUS-0120,SYN1539,T01,PM-005659,,1.286,gap since the previous completion divided by the interval
+P025,STRETCHED_INTERVAL,pm_records,BUS-0208,SYN1088,T01,PM-015690,,1.19,gap since the previous completion divided by the interval
+P026,STRETCHED_INTERVAL,pm_records,BUS-0213,SYN1291,T01,PM-009540,,1.381,gap since the previous completion divided by the interval
+P027,STRETCHED_INTERVAL,pm_records,BUS-0232,SYN1111,T01,PM-006724,,1.238,gap since the previous completion divided by the interval
+P028,STRETCHED_INTERVAL,pm_records,BUS-0310,SYN1328,T01,PM-008001,,1.071,gap since the previous completion divided by the interval
+P029,STRETCHED_INTERVAL,pm_records,BUS-0373,SYN1016,T01,PM-003412,,1.31,gap since the previous completion divided by the interval
+P030,STRETCHED_INTERVAL,pm_records,BUS-0414,SYN1281,T01,PM-002360,,1.048,gap since the previous completion divided by the interval
+P031,STRETCHED_INTERVAL,pm_records,BUS-0419,SYN1388,T01,PM-014405,,1.095,gap since the previous completion divided by the interval
+P032,STRETCHED_INTERVAL,pm_records,BUS-0526,SYN1530,T01,PM-008697,,1.095,gap since the previous completion divided by the interval
+P033,STRETCHED_INTERVAL,pm_records,BUS-0564,SYN1379,T01,PM-007065,,1.405,gap since the previous completion divided by the interval
+P034,STRETCHED_INTERVAL,pm_records,BUS-0570,SYN1172,T01,PM-010858,,1.095,gap since the previous completion divided by the interval
+P035,STRETCHED_INTERVAL,pm_records,BUS-0592,SYN1463,T01,PM-004567,,1.476,gap since the previous completion divided by the interval
+P036,ODOMETER_ROLLBACK,pm_records,BUS-0133,SYN1237,,PM-018843,,336,km below the previous reading
+P037,ODOMETER_ROLLBACK,pm_records,BUS-0157,SYN1451,,PM-002192,,3243,km below the previous reading
+P038,ODOMETER_ROLLBACK,pm_records,BUS-0265,SYN1041,,PM-010817,,4435,km below the previous reading
+P039,ODOMETER_ROLLBACK,pm_records,BUS-0306,SYN1316,,PM-011855,,1571,km below the previous reading
+P040,ODOMETER_ROLLBACK,pm_records,BUS-0182,SYN1216,,PM-016105,,2072,km below the previous reading
+P041,ODOMETER_ROLLBACK,pm_records,BUS-0172,SYN1188,,PM-015032,,1144,km below the previous reading
+P042,ODOMETER_ROLLBACK,pm_records,BUS-0301,SYN1574,,PM-011804,,4267,km below the previous reading
+P043,ODOMETER_ROLLBACK,pm_records,BUS-0354,SYN1048,,PM-013401,,3614,km below the previous reading
+P044,MISSING_SIGNOFF,pm_records,BUS-0444,SYN1548,,PM-000951,,,supervisor_id blank
+P045,MISSING_SIGNOFF,pm_records,BUS-0046,SYN1301,,PM-011499,,,supervisor_id blank
+P046,MISSING_SIGNOFF,pm_records,BUS-0538,SYN1199,,PM-003667,,,supervisor_id blank
+P047,MISSING_SIGNOFF,pm_records,BUS-0222,SYN1558,,PM-007009,,,supervisor_id blank
+P048,MISSING_SIGNOFF,pm_records,BUS-0328,SYN1054,,PM-012482,,,supervisor_id blank
+P049,MISSING_SIGNOFF,pm_records,BUS-0283,SYN1165,,PM-012671,,,supervisor_id blank
+P050,MISSING_SIGNOFF,pm_records,BUS-0446,SYN1056,,PM-011887,,,supervisor_id blank
+P051,MISSING_SIGNOFF,pm_records,BUS-0347,SYN1119,,PM-008026,,,supervisor_id blank
+P052,MISSING_SIGNOFF,pm_records,BUS-0060,SYN1572,,PM-016354,,,supervisor_id blank
+P053,MISSING_SIGNOFF,pm_records,BUS-0130,SYN1382,,PM-007571,,,supervisor_id blank
+P054,MISSING_SIGNOFF,pm_records,BUS-0416,SYN1331,,PM-011107,,,supervisor_id blank
+P055,MISSING_SIGNOFF,pm_records,BUS-0560,SYN1460,,PM-017988,,,supervisor_id blank
+P056,MISSING_SIGNOFF,pm_records,BUS-0169,SYN1274,,PM-018599,,,supervisor_id white space only
+P057,MISSING_SIGNOFF,pm_records,BUS-0010,SYN1137,,PM-010146,,,supervisor_id white space only
+P058,MISSING_SIGNOFF,pm_records,BUS-0511,SYN1600,,PM-002051,,,supervisor_id white space only
+P059,MISSING_SIGNOFF,pm_records,BUS-0047,SYN1317,,PM-007279,,,technician_id blank
+P060,MISSING_SIGNOFF,pm_records,BUS-0556,SYN1396,,PM-017589,,,technician_id blank
+P061,MISSING_SIGNOFF,pm_records,BUS-0239,SYN1014,,PM-011801,,,technician_id blank
+P062,INSPECTION_OVERDUE,inspections,BUS-0018,SYN1536,,,,267,days since the last inspection
+P063,INSPECTION_OVERDUE,inspections,BUS-0125,SYN1361,,,,306,days since the last inspection
+P064,INSPECTION_OVERDUE,inspections,BUS-0302,SYN1304,,,,337,days since the last inspection
+P065,INSPECTION_OVERDUE,inspections,BUS-0351,SYN1287,,,,268,days since the last inspection
+P066,INSPECTION_OVERDUE,inspections,BUS-0574,SYN1577,,,,353,days since the last inspection
+P067,INSPECTION_OVERDUE,inspections,BUS-0602,SYN1586,,,,195,days since the last inspection
+P068,SPARE_NOT_RETURNED,transfers,BUS-0082,SYN1492,,,PKG-05,,temporary spare still with the incoming operator after the expected return date
+P069,SPARE_NOT_RETURNED,transfers,BUS-0484,SYN1402,,,PKG-05,,temporary spare still with the incoming operator after the expected return date
+P070,SPARE_NOT_RETURNED,transfers,BUS-0594,SYN1576,,,PKG-05,,temporary spare still with the incoming operator after the expected return date
+P071,SPARES_RATIO_BREACH,register_after,,,,,PKG-05,,above the permitted band
+P072,SPARES_RATIO_BREACH,register_after,,,,,PKG-13,,below the permitted band
+P073,TRANSFER_NO_RECEIPT,transfers,BUS-0159,SYN1452,,,PKG-05,,"released, no receiving record; status left as OPEN"
+P074,TRANSFER_NO_RECEIPT,transfers,BUS-0555,SYN1223,,,PKG-05,,"released, no receiving record; status left as OPEN"
+P075,TRANSFER_NO_RECEIPT,transfers,BUS-0221,SYN1026,,,PKG-05,,"released, no receiving record; status left as COMPLETED"
+P076,TRANSFER_NO_RECEIPT,transfers,BUS-0514,SYN1449,,,PKG-05,,"released, no receiving record; status left as COMPLETED"
+P077,MOVED_WITHOUT_TRANSFER,transfers,BUS-0296,SYN1419,,,PKG-05,,register shows the new operator; no transfer record exists
+P078,MOVED_WITHOUT_TRANSFER,transfers,BUS-0084,SYN1354,,,PKG-05,,register shows the new operator; no transfer record exists
+P079,DUAL_OPERATOR,register_after,BUS-0474,SYN1447,,,PKG-05,,old operator's row was not closed
+P080,DUAL_OPERATOR,register_after,BUS-0054,SYN1005,,,PKG-05,,old operator's row was not closed
+P081,MISSING_AFTER,register_after,BUS-0585,SYN1389,,,PKG-13,,"in the register before the transition, absent after it, no disposal or transfer record"
+P082,MISSING_AFTER,register_after,BUS-0206,SYN1430,,,PKG-10,,"in the register before the transition, absent after it, no disposal or transfer record"
+P083,DUPLICATE_ASSET_ID,buses,BUS-0237,SYN1518,,,,,"recorded under BUS-0237, which belongs to SYN1501"
+P084,DUPLICATE_ASSET_ID,buses,BUS-0255,SYN1220,,,,,"recorded under BUS-0255, which belongs to SYN1095"
+P085,DUPLICATE_ASSET_ID,buses,BUS-0276,SYN1206,,,,,"recorded under BUS-0276, which belongs to SYN1147"

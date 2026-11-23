@@ -1,0 +1,13 @@
+{
+  "files": {
+    "facts.csv": {
+      "rows": 37,
+      "with_quote": 33,
+      "quote_found_in_source": 33,
+      "without_quote": 4
+    }
+  },
+  "missing": [],
+  "checked_on": "2026-11-24",
+  "method": "white-space-insensitive substring match against text extracted from the page or PDF saved on the access date"
+}

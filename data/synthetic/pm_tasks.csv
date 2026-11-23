@@ -1,0 +1,7 @@
+task_code,description,interval_days,applies_to,safety_critical,label
+T01,"Safety check: brakes, tyres, steering, lights, doors",42,diesel|hybrid|electric,Y,ILLUSTRATIVE
+T02,Intermediate service: engine oil and filters,90,diesel|hybrid,N,ILLUSTRATIVE
+T03,Major service,180,diesel|hybrid|electric,N,ILLUSTRATIVE
+T04,"Annual check: fire detection and suppression, thermal scan",365,diesel|hybrid|electric,Y,ILLUSTRATIVE
+T05,High-voltage battery and isolation check,90,hybrid|electric,Y,ILLUSTRATIVE
+T06,Charging interface inspection,180,electric,N,ILLUSTRATIVE
