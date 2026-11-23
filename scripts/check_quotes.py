@@ -60,7 +60,7 @@ def main() -> int:
     if a.record:
         res["checked_on"] = "2026-11-24"
         res["method"] = "white-space-insensitive substring match against text extracted from the page or PDF saved on the access date"
-        (ROOT / "results" / "facts_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        (ROOT / "results" / "facts_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return 1 if res["missing"] else 0
 
 
