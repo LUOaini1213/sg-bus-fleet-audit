@@ -48,7 +48,8 @@ def evaluate(criteria: pd.DataFrame, t: dict, findings: dict, recon: dict, relia
                                       "Records name the technician but do not show a high-voltage certification for T05 and T06"),
         "cost_performance_risk": res("PARTLY", "Tasks carry a safety-critical flag (risk) and defects are logged (performance); "
                                                "no cost is recorded"),
-        "data_quality_measured": res("MET", f"Ten data rules and a transfer reconciliation run on every record; "
+        "data_quality_measured": res("MET", f"Met by this repository's checks, not by a task in the plan: ten data rules and a "
+                                            f"transfer reconciliation run on every record; "
                                             f"{n_rule_findings} rows flagged in this data set"),
         "records_complete": res("PARTLY" if len(findings["missing_signoff"]) else "MET",
                                 f"{len(findings['missing_signoff'])} of {len(pm)} records lack a sign-off"),

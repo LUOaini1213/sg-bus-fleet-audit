@@ -68,7 +68,7 @@
       "practice": "Asset data treated as something to be managed",
       "source_id": "S25",
       "result": "MET",
-      "evidence": "Ten data rules and a transfer reconciliation run on every record; 143 rows flagged in this data set"
+      "evidence": "Met by this repository's checks, not by a task in the plan: ten data rules and a transfer reconciliation run on every record; 143 rows flagged in this data set"
     },
     {
       "criterion_id": "PR11",

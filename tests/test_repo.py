@@ -2,11 +2,11 @@
 import csv
 import json
 import re
+import runpy
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -84,16 +84,29 @@ def test_every_document_says_the_records_are_synthetic():
         assert "SYNTHETIC" in p.read_text(encoding="utf-8")[:700], p.name
 
 
+BAD = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|(?i:\b[a-z]:[\\/]+users\b)|(?i:(?<![a-z0-9])(?:/mnt)?/[a-z]/users/)|"
+                 r"(?<![A-Za-z0-9])/Users/[A-Za-z]|(?<![A-Za-z0-9])/home/[a-z]|"
+                 r"\+65[ -]?\d{4}|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}|BEGIN [A-Z ]*PRIVATE KEY")
+
+
+def test_the_scan_recognises_every_form_of_a_home_path():
+    for s in (r"C:\Users\x", r"C:\\Users\\x", "C:/Users/x", r"c:\users\x", "/c/Users/x", "/mnt/c/Users/x", "/Users/x", "/home/x"):
+        assert BAD.search(f"see {s}/file"), s
+    assert not BAD.search("https://www.lta.gov.sg/content/home/owning/users.html")
+
+
 def test_no_private_details_or_local_paths_in_tracked_files():
-    bad = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|[A-Z]:\\\\?Users|(?<![A-Za-z0-9])/Users/[A-Za-z]|(?<![A-Za-z0-9])/home/[a-z]|"
-                     r"\+65[ -]?\d{4}|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}|BEGIN [A-Z ]*PRIVATE KEY")
     for p in tracked():
-        if p.suffix in (".xlsx", ".png") or not p.exists():
+        if p.suffix == ".png" or not p.exists():
             continue
-        text = p.read_text(encoding="utf-8", errors="ignore")
+        if p.suffix == ".xlsx":
+            with zipfile.ZipFile(p) as z:
+                text = "\n".join(z.read(n).decode("utf-8", errors="ignore") for n in z.namelist())
+        else:
+            text = p.read_text(encoding="utf-8", errors="ignore")
         if p.name == "test_repo.py":
             continue
-        m = bad.search(text)
+        m = BAD.search(text)
         assert not m, f"{p.name}: {m.group(0) if m else ''}"
 
 
@@ -103,12 +116,10 @@ def test_repository_is_small():
 
 
 def test_mutation_record_is_complete():
-    path = ROOT / "results/mutation.json"
-    if not path.exists():
-        pytest.skip("mutation run not recorded yet")
-    m = json.loads(path.read_text(encoding="utf-8"))
-    if "final" not in m:
-        pytest.skip("final mutation run not recorded yet")
+    m = json.loads((ROOT / "results/mutation.json").read_text(encoding="utf-8"))
+    mutate = runpy.run_path(str(ROOT / "scripts/mutate.py"))
+    assert m["n_mutants"] == len(mutate["MUTANTS"])
+    assert m["tests_collected"] == mutate["count_tests"]()        # the README quotes this count
     assert m["first"]["total"] >= 40 and m["final"]["total"] == m["n_mutants"]
     explained = {e["id"] for e in m["equivalent"]}
     assert all(s["id"] in explained for s in m["final"]["survivors"])

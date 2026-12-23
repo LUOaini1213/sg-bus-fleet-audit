@@ -38,10 +38,10 @@ All sources were opened on 24 November 2026. Raw pages and PDFs are other people
 
 | File | Label | What it is |
 |---|---|---|
-| `data/reference/official_statistics.csv` | REAL | 38 figures transcribed from LTA's statistics tables (S04 to S06, S09), each with its source ID. The age rows add up to the published total of 18,357 |
+| `data/reference/official_statistics.csv` | REAL | 29 figures transcribed from LTA's statistics tables (S04 to S06, S09), each with its source ID. The age rows add up to the published total of 18,357 |
 | `data/facts.csv`, `data/sources.csv` | REAL | Statements with quotes, and the list of sources |
 | `data/checklist_sources.csv`, `data/plan_review_criteria.csv` | REAL quotes, ASSUMPTION where marked | Checklist lines and review criteria, each with a quote or the label ASSUMPTION |
-| `data/audit_checklist.csv` | ILLUSTRATIVE, SOURCED where marked | Audit checklist by the five categories named in the job description |
+| `data/audit_checklist.csv` | ILLUSTRATIVE, SOURCED where marked | Audit checklist in five categories: work instructions, manufacturers' regimes, regulations, industry standards, contract terms |
 | `data/synthetic/*.csv`, `fault_tree.json` | SYNTHETIC | Generated fleet records, the planted-problem key, the worked incident |
 
 ## Sources that could not be opened

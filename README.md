@@ -12,10 +12,10 @@ A small desk exercise in two jobs a public bus regulator does behind the scenes:
 
 ## Headline results
 
-- **Facts.** 37 sourced statements about the fleet and the electric-bus programme: 31 VERIFIED against 25 sources opened on 24 November 2026, 6 marked UNVERIFIED (including what is simply not public). See the [fact sheet](docs/fact_sheet.md).
+- **Facts.** 37 statements about the fleet and the electric-bus programme: 31 VERIFIED by a quote from one of 19 official pages or documents opened on 24 November 2026, 6 marked UNVERIFIED (including what is simply not public). See the [fact sheet](docs/fact_sheet.md).
 - **A count that ties and is still wrong.** Across a synthetic contract transition the register has 607 rows before and 607 after. Bus by bus, 597 are accounted for and **10 are not**: 2 missing, 2 listed under two operators, 4 transferred without a receiving record, 2 moved with no transfer record. The errors cancel in the total.
 - **Detection against the planted problems.** 85 planted, **77 found, 8 missed, 59 false alarms**. All 8 misses are late tasks inside the 10% grace allowance, which the stated regime permits. All 59 false alarms are odometer flags caused by 3 asset IDs shared between two buses; with those IDs set aside the odometer check gives 8 flags for 8 planted rollbacks.
-- **What a sample can and cannot show.** A 93-record sample per depot (95% confidence, 5% tolerable deviation rate) passed all 9 attribute tests and saw 0 of the 8 deviations in those depots' records. Such a sample passes 76% of the time when 1% of records deviate. Rare problems need rules on every record.
+- **What a sample can and cannot show.** A 93-record sample per depot (95% confidence, 5% tolerable deviation rate) passed all 9 attribute tests and saw 0 of the 8 deviations in those depots' records (one draw; 57% of draws this size would see none). Such a sample passes 76% of the time when 1% of records deviate. Rare problems need rules on every record.
 - **Audit findings on the synthetic records.** 28 major and 49 minor, including 18 overdue safety checks and 6 overdue six-monthly inspections.
 - **Plan review.** Against 12 practices quoted from sources, the stylised maintenance plan meets 2, partly meets 4 and has gaps on 6.
 - **Electric-bus checklists.** 25 specification lines (19 sourced, 6 marked ASSUMPTION) and 20 first-article inspection lines (15 sourced, 5 ASSUMPTION).
@@ -26,7 +26,7 @@ A small desk exercise in two jobs a public bus regulator does behind the scenes:
 |---|---|---|
 | Fact sheet | [docs/fact_sheet.md](docs/fact_sheet.md), `data/facts.csv`, [DATA_SOURCES.md](DATA_SOURCES.md) | Contracting model, fleet statistics, electric-bus programme, inspection rule, public accounts of investigations |
 | Synthetic fleet | `busaudit/generate.py`, `data/synthetic/` | Register, maintenance history, inspections, defects, transfer log, planted-problem key |
-| Validation | `busaudit/validate.py`, `results/validation.json` | Ten data rules, scored against the key |
+| Validation | `busaudit/validate.py`, `results/validation.json` | Ten data rules, nine of them scored against the key |
 | Reconciliation | `busaudit/reconcile.py`, `results/reconciliation.json` | Every bus classified across the transition; roll-forward by operator; spares ratio |
 | Audit programme | [docs/audit_programme.md](docs/audit_programme.md), `busaudit/audit.py`, `busaudit/sampling.py` | Risk ranking, attribute sampling, checklist, findings classes |
 | Sample audit report | [docs/sample_audit_report.md](docs/sample_audit_report.md), [one-page summary](docs/audit_summary.md) | The programme run on the synthetic records |
@@ -37,7 +37,7 @@ A small desk exercise in two jobs a public bus regulator does behind the scenes:
 
 ## The real fleet, briefly
 
-Under the Bus Contracting Model the Government owns the buses and LTA plans the services; four operators run 14 tendered packages (F01 to F04). 6,067 omnibuses were registered at end-2025 (F10). Official tables give fuel type and age for all 18,357 buses of every category together, not for public buses alone (F11, F14): 799 were electric at end-2025 and 975 at 31 October 2026 (F12). LTA planned to have 420 electric public buses in service by early 2026 (F17), has ordered 660 more for delivery from end-2026 (F18), and aims for half the public fleet to be electric by 2030 (F15). Omnibuses are inspected every six months (F24). Each of these has a quote and a link in the [fact sheet](docs/fact_sheet.md).
+Under the Bus Contracting Model the Government owns the buses and LTA plans the services; four operators run 14 bus packages (F01 to F04, page dated April 2024). 6,067 omnibuses were registered at end-2025 (F10). Official tables give fuel type and age for all 18,357 buses of every category together, not for public buses alone (F11, F14): 799 were electric at end-2025 and 975 at 31 October 2026 (F12). LTA planned to have 420 electric public buses in service by early 2026 (F17), has ordered 660 more for delivery from end-2026 (F18), and aims for half the public fleet to be electric by 2030 (F15). Omnibuses are inspected every six months (F24). Each of these has a quote and a link in the [fact sheet](docs/fact_sheet.md).
 
 ## The synthetic fleet and how close it is
 
@@ -72,6 +72,7 @@ The records cover 2024-01-01 to 2025-12-31: 18,950 maintenance records against s
 
 - **Misses.** 8 of 85. 8 of them are planted late tasks that run no more than 10% over their interval. The rule allows a 10% grace, so it cannot report them; a regime with a grace allowance accepts exactly this. Misses with no such explanation: 0.
 - **False alarms.** 59, all on the odometer check. When two buses share an asset ID their readings interleave and look like roll-backs. Fix identity first, then read the other checks: with shared IDs set aside the check flags 8 records, the 8 planted ones.
+- **What a shared ID hides.** The same fault also silences rules: when two buses share an ID, the safety check of one resets the clock of the other, so an overdue task or inspection on either goes unreported while the other bus is up to date. No late task or inspection was planted on those buses, so the misses above do not show it.
 - **Corroboration.** Maintenance records exist for 2 asset IDs that are absent from the register after the transition; they are the 2 missing buses exactly.
 - **How far to trust a score like this.** The author wrote both the generator and the rules, so a high hit rate was to be expected; it shows the rules do what they say, not that they would catch faults nobody thought to plant. The mutation tests below are the stronger evidence that the rules are pinned down.
 
@@ -105,7 +106,7 @@ Spares: 2 of 14 packages are outside the ILLUSTRATIVE band (7% to 13% of schedul
 
 ## Audit programme
 
-Depots are ranked on age, electric share, defect rate and repeat defects; DEP-05, DEP-07, DEP-02 are audited (by risk score, with a rule that at least one depot running electric buses is covered). Sample sizes, the chance of missing a given deviation rate, the checklist by the job description's five categories and the findings scheme are in [docs/audit_programme.md](docs/audit_programme.md).
+Depots are ranked on age, electric share, defect rate and repeat defects; DEP-05, DEP-07, DEP-02 are audited (by risk score, with a rule that at least one depot running electric buses is covered). Sample sizes, the chance of missing a given deviation rate, the checklist and the findings scheme are in [docs/audit_programme.md](docs/audit_programme.md).
 
 | Depot | Attribute | Records in period | Sampled | Deviations in sample | Upper limit (95%) | Conclusion | Deviations in all records |
 |---|---|---|---|---|---|---|---|
@@ -152,7 +153,8 @@ The stylised plan meets 2 of 12 quoted practices, partly meets 4 and has gaps on
 - Official age and fuel tables do not separate public buses from other buses, so the calibration of age and propulsion is to a wider population than the one modelled.
 - The length of the statutory lifespan of a bus was not found in any source opened (F35), so no retirement rule is modelled.
 - Intervals are time-based only; real regimes also use distance, and none of the real ones is public.
-- The detection score is on problems the author planted and then looked for.
+- The detection score is on problems the author planted and then looked for. Late tasks, overdue inspections and odometer roll-backs were each planted on a different bus, never on one with a shared ID, so faults that mask each other are not in the score.
+- Reading the 6,067 registered omnibuses as the public bus fleet is the author's interpretation; the statistics table does not define the word (F10).
 - UN Regulation No. 100 was read in an older revision; ISO 55000-series standards, TR 25 and UN Regulations No. 107, 155 and 156 were not read (see [DATA_SOURCES.md](DATA_SOURCES.md)).
 - The workbook's formulas were recalculated with the Python `formulas` library and compared with the Python results; the file was not opened in Excel as part of the tests.
 - Public accounts of bus incident investigations are short parliamentary replies; they give conclusions, not methods. The incident worked here is invented.
@@ -161,10 +163,11 @@ The stylised plan meets 2 of 12 quoted practices, partly meets 4 and has gaps on
 
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt     # .venv/bin/python on Linux or macOS
+.venv\Scripts\activate             # Windows; on Linux or macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m busaudit.generate        # rewrites data/synthetic/ (same seed, same files)
 python -m busaudit.report          # writes results/*.json
-python -m busaudit.workbook        # writes outputs/fleet_audit_workbook.xlsx
+python -m busaudit.workbook        # rewrites outputs/fleet_audit_workbook.xlsx (same cells, new time stamp)
 python scripts/build_docs.py       # rewrites README.md and docs/
 python -m pytest -q
 ```
@@ -173,7 +176,7 @@ Everything runs offline. The sources are listed with their hashes in `data/sourc
 
 ## Engineering checks
 
-- **Tests.** 92 pytest tests: hand-worked cases for every rule, the reconciliation, the sampling arithmetic, the reliability measures and the fault tree; regeneration of the synthetic files from the seed; workbook formulas recalculated and compared with Python; generated documents compared with `results/*.json`.
+- **Tests.** 96 pytest tests: hand-worked cases for every rule, the reconciliation, the sampling arithmetic, the reliability measures and the fault tree; regeneration of the synthetic files from the seed; the committed workbook compared cell by cell with a fresh build, and its formulas recalculated and compared with Python; generated documents compared with `results/*.json`.
 - **Mutation testing.** 79 hand-written bugs planted one at a time in the rules, reconciliation, sampling, reliability, audit and fault-tree code (`scripts/mutate.py`). First run: **72 of 79** caught. Final: **79 of 79** after adding tests for the survivors.
   The 7 first-run survivors showed real gaps in the tests, among them: record order taken from the record number instead of the date, intervals measured across different tasks, a bus never inspected, and rounding of the number of deviants in a small population. Each is listed in `results/mutation.json` and now has a test.
 - **A bug the tests caught.** A hand-worked case for the distance-by-age split showed a one-day slice being created at each anniversary. The split was corrected and the data regenerated; every result here was produced after the fix.

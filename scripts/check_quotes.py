@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,8 +59,8 @@ def main() -> int:
     res = check(Path(a.cache))
     print(json.dumps(res, indent=2))
     if a.record:
-        res["checked_on"] = "2026-11-24"
-        res["method"] = "white-space-insensitive substring match against text extracted from the page or PDF saved on the access date"
+        res["checked_on"] = date.today().isoformat()
+        res["method"] = "white-space-insensitive substring match against text extracted from the saved page or PDF"
         (ROOT / "results" / "facts_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return 1 if res["missing"] else 0
 

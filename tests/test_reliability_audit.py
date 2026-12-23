@@ -240,3 +240,15 @@ def test_each_attribute_is_tested_by_its_own_rule():
     assert d.loc["PM-2"].tolist() == [False, True, False]
     assert d.loc["PM-3"].tolist() == [False, False, True]
     assert d.loc["PM-4"].tolist() == [True, False, False]
+
+
+def test_defects_on_a_shared_asset_id_are_counted_once():
+    buses = pd.DataFrame([bus("R1", "A", "diesel", "2015-01-01"), bus("R2", "a ", "diesel", "2015-01-01"),
+                          bus("R3", "B", "diesel", "2015-01-01"), bus("R4", "C", "diesel", "2015-01-01")])
+    reg = buses[["registration", "asset_id"]].assign(operator_id="O", depot_id=["D1", "D1", "D1", "D2"], package_id="P", status="IN_SERVICE")
+    defects = pd.DataFrame([{"defect_id": f"d{i}", "asset_id": a, "reported_date": f"2025-0{i + 1}-01", "system": "doors",
+                             "in_service_failure": "N"} for i, a in enumerate(["A", "A", "A", "A", "B"])])
+    f = A.bus_factors({"packages": pd.DataFrame({"depot_after": ["D1", "D2"]}), "register_after": reg, "buses": buses, "defects": defects})
+    assert dict(zip(f["registration"], f["defects"])) == {"R1": 2, "R2": 2, "R3": 1, "R4": 0}     # 5 defects in all, not 9
+    risk = A.depot_risk(f).set_index("depot_id")
+    assert risk.at["D1", "defects_per_100k_km"] == pytest.approx(5 / f[f["depot_id"] == "D1"]["km"].sum() * 100000)

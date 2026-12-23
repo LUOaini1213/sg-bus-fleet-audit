@@ -206,3 +206,14 @@ def test_bus_never_inspected_is_overdue_from_its_in_service_date():
     got = dict(zip(out["asset_id"], out["days_since"]))
     assert got == {"A": 4017, "E": 213}          # A in service 2015-01-01; B (30 days) is not yet due
     assert out[out["asset_id"] == "A"]["last_inspection"].iloc[0] == "2015-01-01"
+
+
+def test_a_shared_asset_id_hides_an_overdue_task():
+    """A limit of the rules, stated in the README: the other bus's record resets the clock."""
+    tasks = pd.DataFrame([{"task_code": "T01", "interval_days": 40, "applies_to": "diesel"}])
+    late, current = ("2025-06-01", "2025-12-20")
+    cols = ["registration", "asset_id", "propulsion", "in_service_date"]
+    own = pd.DataFrame([["R1", "A", "diesel", "2015-01-01"], ["R2", "B", "diesel", "2015-01-01"]], columns=cols)
+    p = pm([["1", "A", "T01", late, 1, "D", "t", "s"], ["2", "B", "T01", current, 1, "D", "t", "s"]])
+    assert V.overdue_tasks(p, own, tasks, ref_date=REF)["asset_id"].tolist() == ["A"]
+    assert V.overdue_tasks(p.assign(asset_id="A"), own.assign(asset_id="A"), tasks, ref_date=REF).empty

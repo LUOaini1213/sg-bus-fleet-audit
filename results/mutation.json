@@ -1,6 +1,6 @@
 {
   "n_mutants": 79,
-  "tests_collected": 92,
+  "tests_collected": 96,
   "equivalent": [],
   "files": [
     "busaudit/audit.py",
