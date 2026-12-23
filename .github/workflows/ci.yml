@@ -26,8 +26,10 @@ jobs:
         run: |
           python -m busaudit.report
           git diff --exit-code -- results
-      - name: Workbook builds
-        run: python -m busaudit.workbook
+      - name: Workbook builds (then the committed copy is put back, because a test compares it with a fresh build)
+        run: |
+          python -m busaudit.workbook
+          git checkout -- outputs
       - name: Generated documents are up to date
         run: python scripts/build_docs.py --check
       - name: Tests, including workbook formulas against Python

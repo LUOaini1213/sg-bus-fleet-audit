@@ -14,11 +14,11 @@ Depots are ranked by a weighted sum of four factors, each scaled from 0 to 1 acr
 |---|---|---|---|---|---|---|---|
 | 1 | DEP-05 | 82 | 10.0 | 0.0% | 19.3 | 30.7% | 0.850 |
 | 2 | DEP-07 | 82 | 9.8 | 0.0% | 11.8 | 18.0% | 0.306 |
-| 3 | DEP-01 | 92 | 9.8 | 0.0% | 12.0 | 17.3% | 0.287 |
-| 4 | DEP-04 | 86 | 9.9 | 0.0% | 11.5 | 16.9% | 0.285 |
+| 3 | DEP-01 | 92 | 9.8 | 0.0% | 11.8 | 17.4% | 0.279 |
+| 4 | DEP-04 | 86 | 9.9 | 0.0% | 11.2 | 16.9% | 0.276 |
 | 5 | DEP-02 | 88 | 8.5 | 20.4% | 12.1 | 17.1% | 0.256 |
-| 6 | DEP-08 | 47 | 9.6 | 0.0% | 10.9 | 16.6% | 0.206 |
-| 7 | DEP-06 | 128 | 8.2 | 18.8% | 11.5 | 15.7% | 0.160 |
+| 6 | DEP-08 | 47 | 9.6 | 0.0% | 10.9 | 16.6% | 0.205 |
+| 7 | DEP-06 | 128 | 8.2 | 18.8% | 11.4 | 15.8% | 0.157 |
 
 The 3 highest scores are DEP-05, DEP-07, DEP-01. None of them runs electric buses, so a coverage rule replaces the last with the highest-ranked depot that does: **DEP-05, DEP-07, DEP-02** are audited. The generator gave DEP-05 a higher defect rate on purpose; the ranking finding it shows the scoring works, nothing more.
 
@@ -77,7 +77,7 @@ So a sample of this size is very likely to catch a rate of 8% or more, and very 
 
 ## 3. Audit checklist
 
-Grouped by the five things the job description says operators must comply with. Work instructions, manufacturers' regimes and contract terms are not public, so those lines are generic and labelled ILLUSTRATIVE; lines labelled SOURCED rest on a source in `data/sources.csv`.
+Grouped by what an operator can be held to: its work instructions, manufacturers' regimes, regulations, industry standards and the contract. Work instructions, manufacturers' regimes and contract terms are not public, so those lines are generic and labelled ILLUSTRATIVE; lines labelled SOURCED rest on a source in `data/sources.csv`.
 
 ### Work Instructions
 

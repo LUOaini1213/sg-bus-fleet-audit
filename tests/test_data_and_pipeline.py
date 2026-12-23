@@ -1,4 +1,5 @@
 """Checks on the committed synthetic data set, its regeneration, the results files and the workbook."""
+import io
 import json
 import re
 from datetime import date
@@ -115,7 +116,7 @@ def test_synthetic_files_regenerate_from_the_seed(t):
 
 @pytest.mark.slow
 def test_workbook_formulas_agree_with_python(tmp_path, t):
-    formulas = pytest.importorskip("formulas")
+    import formulas
     from busaudit import workbook as W
     path = tmp_path / "wb.xlsx"
     W.build(t).save(path)
@@ -158,6 +159,19 @@ def test_workbook_formulas_agree_with_python(tmp_path, t):
     for k, p in enumerate((0.001, 0.005, 0.01, 0.02, 0.05, 0.08, 0.10)):
         assert val("Sample_Result", f"A{first + k}") == p
         assert val("Sample_Result", f"B{first + k}") == pytest.approx(S.prob_accept(n, p, 1), abs=1e-12)
+
+
+@pytest.mark.golden
+def test_committed_workbook_matches_a_fresh_build(t):
+    from openpyxl import load_workbook
+
+    from busaudit import workbook as W
+
+    def cells(wb):
+        return {(s.title, c.coordinate): c.value for s in wb for row in s.iter_rows() for c in row if c.value is not None}
+    fresh = io.BytesIO()
+    W.build(t).save(fresh)
+    assert cells(load_workbook(W.OUT)) == cells(load_workbook(fresh))
 
 
 def test_workbook_cells_are_formulas_not_pasted_numbers(t):

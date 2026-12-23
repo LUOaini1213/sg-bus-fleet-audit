@@ -23,7 +23,7 @@
       "electric_share": 0.0,
       "defects_per_100k_km": 11.8255,
       "repeat_rate": 0.1801,
-      "score": 0.3061,
+      "score": 0.3059,
       "rank": 2
     },
     {
@@ -31,9 +31,9 @@
       "buses": 92,
       "mean_age": 9.7606,
       "electric_share": 0.0,
-      "defects_per_100k_km": 12.006,
-      "repeat_rate": 0.1734,
-      "score": 0.2875,
+      "defects_per_100k_km": 11.7543,
+      "repeat_rate": 0.1739,
+      "score": 0.2792,
       "rank": 3
     },
     {
@@ -41,9 +41,9 @@
       "buses": 86,
       "mean_age": 9.9469,
       "electric_share": 0.0,
-      "defects_per_100k_km": 11.4717,
-      "repeat_rate": 0.1688,
-      "score": 0.2853,
+      "defects_per_100k_km": 11.2327,
+      "repeat_rate": 0.1687,
+      "score": 0.2763,
       "rank": 4
     },
     {
@@ -53,7 +53,7 @@
       "electric_share": 0.2045,
       "defects_per_100k_km": 12.1046,
       "repeat_rate": 0.1707,
-      "score": 0.256,
+      "score": 0.2558,
       "rank": 5
     },
     {
@@ -63,7 +63,7 @@
       "electric_share": 0.0,
       "defects_per_100k_km": 10.9031,
       "repeat_rate": 0.1662,
-      "score": 0.2057,
+      "score": 0.2054,
       "rank": 6
     },
     {
@@ -71,9 +71,9 @@
       "buses": 128,
       "mean_age": 8.2279,
       "electric_share": 0.1875,
-      "defects_per_100k_km": 11.5266,
-      "repeat_rate": 0.1574,
-      "score": 0.1599,
+      "defects_per_100k_km": 11.4369,
+      "repeat_rate": 0.1575,
+      "score": 0.1567,
       "rank": 7
     }
   ],
@@ -310,6 +310,8 @@
   ],
   "sample_deviations": 0,
   "sample_deviations_on_shared_ids": 0,
+  "sample_seed": 7,
+  "chance_a_draw_sees_none": 0.57343,
   "tests_supported": 9,
   "tests_total": 9,
   "population_deviations_in_audited_depots": 8,

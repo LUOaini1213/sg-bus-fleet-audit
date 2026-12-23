@@ -106,10 +106,10 @@ def data_sources() -> str:
                   for r in rows("data/sources.csv")]),
            "## Committed data\n",
            table(["File", "Label", "What it is"], [
-               ["`data/reference/official_statistics.csv`", "REAL", "38 figures transcribed from LTA's statistics tables (S04 to S06, S09), each with its source ID. The age rows add up to the published total of 18,357"],
+               ["`data/reference/official_statistics.csv`", "REAL", f"{len(rows('data/reference/official_statistics.csv'))} figures transcribed from LTA's statistics tables (S04 to S06, S09), each with its source ID. The age rows add up to the published total of 18,357"],
                ["`data/facts.csv`, `data/sources.csv`", "REAL", "Statements with quotes, and the list of sources"],
                ["`data/checklist_sources.csv`, `data/plan_review_criteria.csv`", "REAL quotes, ASSUMPTION where marked", "Checklist lines and review criteria, each with a quote or the label ASSUMPTION"],
-               ["`data/audit_checklist.csv`", "ILLUSTRATIVE, SOURCED where marked", "Audit checklist by the five categories named in the job description"],
+               ["`data/audit_checklist.csv`", "ILLUSTRATIVE, SOURCED where marked", "Audit checklist in five categories: work instructions, manufacturers' regimes, regulations, industry standards, contract terms"],
                ["`data/synthetic/*.csv`, `fault_tree.json`", "SYNTHETIC", "Generated fleet records, the planted-problem key, the worked incident"],
            ]),
            "## Sources that could not be opened\n",
@@ -179,7 +179,7 @@ def audit_programme() -> str:
            "So a sample of this size is very likely to catch a rate of 8% or more, and very likely to pass a rate of 1% or "
            "less. It is not a tool for finding rare problems; rules run on every record are (see the README).\n",
            "## 3. Audit checklist\n",
-           "Grouped by the five things the job description says operators must comply with. Work instructions, "
+           "Grouped by what an operator can be held to: its work instructions, manufacturers' regimes, regulations, industry standards and the contract. Work instructions, "
            "manufacturers' regimes and contract terms are not public, so those lines are generic and labelled ILLUSTRATIVE; "
            "lines labelled SOURCED rest on a source in `data/sources.csv`.\n"]
     cats = []
@@ -255,7 +255,7 @@ def audit_summary() -> str:
            f"**Spares.** {sum(1 for s in r['spares'] if s['breach'])} of {len(r['spares'])} packages are outside the ILLUSTRATIVE band of "
            f"{pct(r['spares_band'][0], 0)} to {pct(r['spares_band'][1], 0)}; 3 temporary spares were not returned by the due date.\n",
            f"**Maintenance records.** {ft['MAJOR']} major and {ft['MINOR']} minor findings from rules run on every record: "
-           + "; ".join(f"{x['count']} {low(RULE_NAME[x['rule']])}" for x in a["findings_by_rule"] if x["category"] != "OBSERVATION") + ".\n",
+           + "; ".join(f"{low(RULE_NAME[x['rule']])} ({x['count']})" for x in a["findings_by_rule"] if x["category"] != "OBSERVATION") + ".\n",
            f"**Sample test.** {a['sample_size_per_depot']} records at each of {len(a['selected_depots'])} depots: all {a['tests_total']} attribute tests support a "
            f"deviation rate below {pct(a['tolerable_rate'], 0)} at {pct(a['confidence'], 0)} confidence. The sample saw {a['sample_deviations']} of the "
            f"{a['population_deviations_in_audited_depots']} deviations present in those depots' records.\n",
@@ -284,8 +284,9 @@ def plan_review() -> str:
                  [[p["criterion_id"], p["practice"], f"{p['source_id']}: \"{crit[p['criterion_id']]['quote']}\"", p["result"], p["evidence"]]
                   for p in pr["criteria"]]),
            "Sources: " + "; ".join(f"{k} {src[k]['title']}" for k in sorted({p["source_id"] for p in pr["criteria"]})) + ".\n",
-           "The asset-management sources are a United States federal regulation (S22, S24) and the ISO committee's overview "
-           "of the ISO 55000 series (S25). They are used as published good practice, not as requirements that apply in Singapore. "
+           "The asset-management sources are United States federal regulations (S22 on transit asset management, S24 on the testing of "
+           "new bus models; the sentence quoted from S24 is about records kept during such a test, not fleet maintenance) and the "
+           "ISO committee's overview of the ISO 55000 series (S25). They are used as published good practice, not as requirements that apply in Singapore. "
            "The ISO standards themselves were not read.\n",
            "## Reliability measures\n",
            "**Caution.** The defect rates by age and propulsion were typed into the generator. The tables below return "
@@ -403,6 +404,7 @@ def readme() -> str:
     mut = json.loads(mut_path.read_text(encoding="utf-8")) if mut_path.exists() else None
     t, ft = v["totals"], a["findings_total"]
     o = v["odometer_rule_after_excluding_shared_ids"]
+    fact_sources = len({r["source_id"] for r in rows("data/facts.csv") if r["status"] == "VERIFIED"})
     out = ["# sg-bus-fleet-audit\n", NOTE,
            "<!-- Generated by scripts/build_docs.py from results/*.json. Edit the script, not this file. -->\n",
            "A small desk exercise in two jobs a public bus regulator does behind the scenes: keeping the fleet's asset "
@@ -411,8 +413,8 @@ def readme() -> str:
            "quotes. Fleet records are not public, so the records here are generated: a fleet one tenth the size of the "
            "real one, with known problems planted in it, so that every check can be scored against a known answer.\n",
            "## Headline results\n",
-           f"- **Facts.** {f['facts']} sourced statements about the fleet and the electric-bus programme: {f['verified']} VERIFIED against "
-           f"{f['sources']} sources opened on 24 November 2026, {f['unverified']} marked UNVERIFIED (including what is simply not public). "
+           f"- **Facts.** {f['facts']} statements about the fleet and the electric-bus programme: {f['verified']} VERIFIED by a quote from one of "
+           f"{fact_sources} official pages or documents opened on 24 November 2026, {f['unverified']} marked UNVERIFIED (including what is simply not public). "
            "See the [fact sheet](docs/fact_sheet.md).",
            f"- **A count that ties and is still wrong.** Across a synthetic contract transition the register has {r['rows_before']} rows "
            f"before and {r['rows_after']} after. Bus by bus, {r['accounted_for']} are accounted for and **{r['exceptions']} are not**: "
@@ -424,7 +426,7 @@ def readme() -> str:
            f"with those IDs set aside the odometer check gives {o['flags']} flags for {o['planted']} planted rollbacks.",
            f"- **What a sample can and cannot show.** A {a['sample_size_per_depot']}-record sample per depot ({pct(a['confidence'], 0)} confidence, "
            f"{pct(a['tolerable_rate'], 0)} tolerable deviation rate) passed all {a['tests_total']} attribute tests and saw {a['sample_deviations']} of the "
-           f"{a['population_deviations_in_audited_depots']} deviations in those depots' records. Such a sample passes {pct(a['chance_of_missing'][2]['probability_sample_passes'], 0)} "
+           f"{a['population_deviations_in_audited_depots']} deviations in those depots' records (one draw; {pct(a['chance_a_draw_sees_none'], 0)} of draws this size would see none). Such a sample passes {pct(a['chance_of_missing'][2]['probability_sample_passes'], 0)} "
            f"of the time when 1% of records deviate. Rare problems need rules on every record.",
            f"- **Audit findings on the synthetic records.** {ft['MAJOR']} major and {ft['MINOR']} minor, including "
            f"{v['rules']['overdue_task']} overdue safety checks and {v['rules']['inspection_overdue']} overdue six-monthly inspections.",
@@ -437,7 +439,7 @@ def readme() -> str:
            table(["Part", "Where", "What it is"], [
                ["Fact sheet", "[docs/fact_sheet.md](docs/fact_sheet.md), `data/facts.csv`, [DATA_SOURCES.md](DATA_SOURCES.md)", "Contracting model, fleet statistics, electric-bus programme, inspection rule, public accounts of investigations"],
                ["Synthetic fleet", "`busaudit/generate.py`, `data/synthetic/`", "Register, maintenance history, inspections, defects, transfer log, planted-problem key"],
-               ["Validation", "`busaudit/validate.py`, `results/validation.json`", "Ten data rules, scored against the key"],
+               ["Validation", "`busaudit/validate.py`, `results/validation.json`", "Ten data rules, nine of them scored against the key"],
                ["Reconciliation", "`busaudit/reconcile.py`, `results/reconciliation.json`", "Every bus classified across the transition; roll-forward by operator; spares ratio"],
                ["Audit programme", "[docs/audit_programme.md](docs/audit_programme.md), `busaudit/audit.py`, `busaudit/sampling.py`", "Risk ranking, attribute sampling, checklist, findings classes"],
                ["Sample audit report", "[docs/sample_audit_report.md](docs/sample_audit_report.md), [one-page summary](docs/audit_summary.md)", "The programme run on the synthetic records"],
@@ -448,7 +450,7 @@ def readme() -> str:
            ]),
            "## The real fleet, briefly\n",
            "Under the Bus Contracting Model the Government owns the buses and LTA plans the services; four operators run "
-           f"14 tendered packages (F01 to F04). {c['official_omnibuses_end_2025']:,} omnibuses were registered at end-2025 (F10). "
+           f"14 bus packages (F01 to F04, page dated April 2024). {c['official_omnibuses_end_2025']:,} omnibuses were registered at end-2025 (F10). "
            "Official tables give fuel type and age for all 18,357 buses of every category together, not for public buses "
            "alone (F11, F14): 799 were electric at end-2025 and 975 at 31 October 2026 (F12). LTA planned to have 420 "
            "electric public buses in service by early 2026 (F17), has ordered 660 more for delivery from end-2026 (F18), "
@@ -477,6 +479,9 @@ def readme() -> str:
            f"- **False alarms.** {t['false_alarms']}, all on the odometer check. When two buses share an asset ID their readings "
            "interleave and look like roll-backs. Fix identity first, then read the other checks: with shared IDs set aside the "
            f"check flags {o['flags']} records, the {o['hits']} planted ones.",
+           "- **What a shared ID hides.** The same fault also silences rules: when two buses share an ID, the safety check of one "
+           "resets the clock of the other, so an overdue task or inspection on either goes unreported while the other bus is up to date. No late task or inspection was "
+           "planted on those buses, so the misses above do not show it.",
            f"- **Corroboration.** Maintenance records exist for {len(v['orphan_asset_ids'])} asset IDs that are absent from the register "
            f"after the transition; they are the {r['classes']['MISSING_AFTER']} missing buses"
            + (" exactly." if v["orphans_match_missing_buses"] else ", though the sets differ."),
@@ -501,7 +506,7 @@ def readme() -> str:
            "## Audit programme\n",
            f"Depots are ranked on age, electric share, defect rate and repeat defects; {', '.join(a['selected_depots'])} are audited "
            f"(by risk score, with a rule that at least one depot running electric buses is covered). Sample sizes, the chance of missing a "
-           "given deviation rate, the checklist by the job description's five categories and the findings scheme are in "
+           "given deviation rate, the checklist and the findings scheme are in "
            "[docs/audit_programme.md](docs/audit_programme.md).\n",
            sample_table(a),
            f"Every test passed, and yet the full-record rules found {a['population_deviations_in_audited_depots']} deviations in the same depots. "
@@ -511,7 +516,7 @@ def readme() -> str:
            "## Plan review and reliability\n",
            f"The stylised plan meets {pr['counts']['MET']} of {len(pr['criteria'])} quoted practices, partly meets {pr['counts']['PARTLY']} and has gaps on "
            f"{pr['counts']['GAP']} (no condition rating, no ranking of renewals, no targets, no age-related tasks, no record of high-voltage "
-           "competence, an incomplete inventory). Reliability measures on the synthetic defects: "
+           "competence, no check on its own records, an incomplete inventory). Reliability measures on the synthetic defects: "
            f"mean distance between failures (MDBF) {rel['fleet']['mdbf_km']:,.0f} km, {pct(rel['fleet']['repeat_rate'])} of defects repeating within {rel['repeat_window_days']} days, "
            f"and defects per 100,000 km of {rel['by_age_band'][2]['defects_per_100k_km']:.1f} at 5 to 9 years against {rel['by_age_band'][4]['defects_per_100k_km']:.1f} at 14 and over. "
            "Those rates were typed into the generator, so they demonstrate the calculation and nothing else. "
@@ -541,14 +546,17 @@ def readme() -> str:
            "- Official age and fuel tables do not separate public buses from other buses, so the calibration of age and propulsion is to a wider population than the one modelled.",
            "- The length of the statutory lifespan of a bus was not found in any source opened (F35), so no retirement rule is modelled.",
            "- Intervals are time-based only; real regimes also use distance, and none of the real ones is public.",
-           "- The detection score is on problems the author planted and then looked for.",
+           "- The detection score is on problems the author planted and then looked for. Late tasks, overdue inspections and odometer "
+           "roll-backs were each planted on a different bus, never on one with a shared ID, so faults that mask each other are not in the score.",
+           "- Reading the 6,067 registered omnibuses as the public bus fleet is the author's interpretation; the statistics table does not define the word (F10).",
            "- UN Regulation No. 100 was read in an older revision; ISO 55000-series standards, TR 25 and UN Regulations No. 107, 155 and 156 were not read (see [DATA_SOURCES.md](DATA_SOURCES.md)).",
            "- The workbook's formulas were recalculated with the Python `formulas` library and compared with the Python results; the file was not opened in Excel as part of the tests.",
            "- Public accounts of bus incident investigations are short parliamentary replies; they give conclusions, not methods. The incident worked here is invented.\n",
            "## Reproduce\n",
-           "```\npython -m venv .venv\n.venv/Scripts/python -m pip install -r requirements.txt     # .venv/bin/python on Linux or macOS\n"
+           "```\npython -m venv .venv\n.venv\\Scripts\\activate             # Windows; on Linux or macOS: source .venv/bin/activate\n"
+           "python -m pip install -r requirements.txt\n"
            "python -m busaudit.generate        # rewrites data/synthetic/ (same seed, same files)\n"
-           "python -m busaudit.report          # writes results/*.json\npython -m busaudit.workbook        # writes outputs/fleet_audit_workbook.xlsx\n"
+           "python -m busaudit.report          # writes results/*.json\npython -m busaudit.workbook        # rewrites outputs/fleet_audit_workbook.xlsx (same cells, new time stamp)\n"
            "python scripts/build_docs.py       # rewrites README.md and docs/\npython -m pytest -q\n```\n",
            "Everything runs offline. The sources are listed with their hashes in `data/sources.csv`; "
            "`scripts/check_quotes.py --cache DIR` re-checks every quote against text extracted from the downloaded pages.\n",
@@ -557,7 +565,7 @@ def readme() -> str:
         fi, la = mut["first"], mut["final"]
         out.append(f"- **Tests.** {mut['tests_collected']} pytest tests: hand-worked cases for every rule, the reconciliation, the sampling "
                    "arithmetic, the reliability measures and the fault tree; regeneration of the synthetic files from the seed; "
-                   "workbook formulas recalculated and compared with Python; generated documents compared with `results/*.json`.")
+                   "the committed workbook compared cell by cell with a fresh build, and its formulas recalculated and compared with Python; generated documents compared with `results/*.json`.")
         out.append(f"- **Mutation testing.** {mut['n_mutants']} hand-written bugs planted one at a time in the rules, reconciliation, sampling, "
                    f"reliability, audit and fault-tree code (`scripts/mutate.py`). First run: **{fi['killed']} of {fi['total']}** caught. "
                    f"Final: **{la['killed']} of {la['total']}** after adding tests for the survivors"

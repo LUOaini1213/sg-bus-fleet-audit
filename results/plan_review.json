@@ -67,8 +67,8 @@
       "criterion_id": "PR10",
       "practice": "Asset data treated as something to be managed",
       "source_id": "S25",
-      "result": "MET",
-      "evidence": "Ten data rules and a transfer reconciliation run on every record; 143 rows flagged in this data set"
+      "result": "GAP",
+      "evidence": "The plan has no task that checks the quality of its own records; the ten data rules and the transfer reconciliation belong to this repository's review, not to the plan, and flag 143 rows in this data set"
     },
     {
       "criterion_id": "PR11",
@@ -86,8 +86,8 @@
     }
   ],
   "counts": {
-    "MET": 2,
+    "MET": 1,
     "PARTLY": 4,
-    "GAP": 6
+    "GAP": 7
   }
 }

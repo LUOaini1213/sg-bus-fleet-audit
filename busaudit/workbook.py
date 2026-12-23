@@ -2,7 +2,7 @@
 
 The data sheets hold the SYNTHETIC records as values. Every total, ratio and conclusion on the summary sheets is
 an Excel formula over those sheets, so a reader can change a record and watch the result move. The file is
-written without cached values; Excel calculates it on opening. tests/test_workbook.py recalculates the formulas
+written without cached values; Excel calculates it on opening. tests/test_data_and_pipeline.py recalculates the formulas
 with the `formulas` library and compares them with the Python results.
 
 Run: python -m busaudit.workbook

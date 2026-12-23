@@ -144,8 +144,15 @@ def run() -> dict:
     sample = A.draw_sample(pop, n)
     dev = A.deviations(t["pm_records"], intervals)
     evaluation = A.evaluate_sample(sample, pop, dev)
+    # chance that one random draw of this size contains none of the deviating records (hypergeometric, depots independent)
+    deviating = set(dev[dev[list(A.ATTRIBUTES)].any(axis=1)]["record_id"])
+    none_seen = 1.0
+    for _, g in pop.groupby("depot_id"):
+        none_seen *= S.hypergeom_cdf(0, len(g), int(g["record_id"].isin(deviating).sum()), min(n, len(g)))
     brisk = A.bus_risk(factors)
-    targeted = brisk[brisk["depot_id"].isin(selected)].groupby("depot_id").head(5)
+    targeted = brisk[brisk["depot_id"].isin(selected)].groupby("depot_id").head(5).copy()
+    for c in ("defects", "repeats"):        # whole numbers unless an asset ID is shared (see audit.bus_factors)
+        targeted[c] = pd.Series([int(x) if x == int(x) else x for x in targeted[c]], index=targeted.index, dtype=object)
     reg_depot = t["register_after"].assign(a=t["register_after"]["asset_id"].map(V.norm_id)).drop_duplicates("a").set_index("a")["depot_id"]
     pm_depot = t["pm_records"].set_index("record_id")["depot_id"]
     register = []
@@ -184,6 +191,7 @@ def run() -> dict:
         "sample_deviations": int(sum(e["deviations"] for e in evaluation)),
         "sample_deviations_on_shared_ids": int(sample[sample["record_id"].isin(f["odometer_rollback"]["record_id"])]
                                                ["asset_id"].map(V.norm_id).isin(dup_ids).sum()),
+        "sample_seed": C.AUDIT_SEED, "chance_a_draw_sees_none": none_seen,
         "tests_supported": int(sum(e["supported"] for e in evaluation)), "tests_total": len(evaluation),
         "population_deviations_in_audited_depots": int(sum(e["population_deviations"] for e in evaluation)),
         "targeted_buses": records(targeted[["depot_id", "registration", "propulsion", "age_years", "defects", "repeats", "score"]]),

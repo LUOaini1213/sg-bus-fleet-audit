@@ -25,7 +25,9 @@ def bus_factors(t: dict, ref_date: date = C.REF_DATE) -> pd.DataFrame:
     """One row per registered bus: where it is now, its age, propulsion, distance and defect history.
 
     A bus listed twice is taken at the depot that has a package assigned after the transition, so that a depot
-    which has been vacated does not appear in the ranking because of a row that was never closed."""
+    which has been vacated does not appear in the ranking because of a row that was never closed.
+    Defects are recorded by asset ID, so the history of an ID shared by several buses is split equally between them;
+    giving each bus the whole of it would count the same defects more than once in a depot's rate."""
     active = set(t["packages"]["depot_after"])
     reg = t["register_after"].assign(_inactive=~t["register_after"]["depot_id"].isin(active))
     reg = reg.sort_values(["_inactive", "registration"], kind="stable").drop_duplicates("registration")
@@ -39,8 +41,9 @@ def bus_factors(t: dict, ref_date: date = C.REF_DATE) -> pd.DataFrame:
     out["propulsion"] = out["registration"].map(b["propulsion"])
     out["age_years"] = [(ref_date - date.fromisoformat(x)).days / 365.25 for x in out["registration"].map(b["in_service_date"])]
     out["km"] = out["registration"].map(expo)
-    out["defects"] = out["asset_id"].map(per["defects"]).fillna(0).astype(int)
-    out["repeats"] = out["asset_id"].map(per["repeats"]).fillna(0).astype(int)
+    sharing = out["asset_id"].map(t["buses"]["asset_id"].map(norm_id).value_counts())
+    out["defects"] = out["asset_id"].map(per["defects"]).fillna(0) / sharing
+    out["repeats"] = out["asset_id"].map(per["repeats"]).fillna(0) / sharing
     return out.reset_index(drop=True)
 
 

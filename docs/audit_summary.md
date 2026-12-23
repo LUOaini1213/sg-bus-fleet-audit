@@ -10,7 +10,7 @@
 
 **Spares.** 2 of 14 packages are outside the ILLUSTRATIVE band of 7% to 13%; 3 temporary spares were not returned by the due date.
 
-**Maintenance records.** 28 major and 49 minor findings from rules run on every record: 2 bus recorded under two operators; 6 six-monthly inspection overdue; 2 bus missing after the transition; 18 task overdue on the audit date; 3 asset ID shared by two buses; 18 sign-off missing; 2 operator changed with no transfer record; 8 odometer below the previous reading; 3 temporary spare not returned; 2 spares ratio outside the band; 9 task done later than interval plus grace; 4 transfer without a receiving record.
+**Maintenance records.** 28 major and 49 minor findings from rules run on every record: bus recorded under two operators (2); six-monthly inspection overdue (6); bus missing after the transition (2); task overdue on the audit date (18); asset ID shared by two buses (3); sign-off missing (18); operator changed with no transfer record (2); odometer below the previous reading (8); temporary spare not returned (3); spares ratio outside the band (2); task done later than interval plus grace (9); transfer without a receiving record (4).
 
 **Sample test.** 93 records at each of 3 depots: all 9 attribute tests support a deviation rate below 5% at 95% confidence. The sample saw 0 of the 8 deviations present in those depots' records.
 
@@ -18,6 +18,6 @@
 
 **Reliability (generator assumptions returned).** 32,298 km between in-service failures; 19.9% of defects repeat within 30 days.
 
-**Maintenance plan.** Against 12 sourced practices the stylised plan meets 2, partly meets 4 and has gaps on 6.
+**Maintenance plan.** Against 12 sourced practices the stylised plan meets 1, partly meets 4 and has gaps on 7.
 
 **Reading this page.** None of the numbers describes a real operator. They show what the checks do on data with known faults.
