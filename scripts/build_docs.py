@@ -516,7 +516,7 @@ def readme() -> str:
            "## Plan review and reliability\n",
            f"The stylised plan meets {pr['counts']['MET']} of {len(pr['criteria'])} quoted practices, partly meets {pr['counts']['PARTLY']} and has gaps on "
            f"{pr['counts']['GAP']} (no condition rating, no ranking of renewals, no targets, no age-related tasks, no record of high-voltage "
-           "competence, an incomplete inventory). Reliability measures on the synthetic defects: "
+           "competence, no check on its own records, an incomplete inventory). Reliability measures on the synthetic defects: "
            f"mean distance between failures (MDBF) {rel['fleet']['mdbf_km']:,.0f} km, {pct(rel['fleet']['repeat_rate'])} of defects repeating within {rel['repeat_window_days']} days, "
            f"and defects per 100,000 km of {rel['by_age_band'][2]['defects_per_100k_km']:.1f} at 5 to 9 years against {rel['by_age_band'][4]['defects_per_100k_km']:.1f} at 14 and over. "
            "Those rates were typed into the generator, so they demonstrate the calculation and nothing else. "

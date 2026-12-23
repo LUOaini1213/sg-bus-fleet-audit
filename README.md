@@ -17,7 +17,7 @@ A small desk exercise in two jobs a public bus regulator does behind the scenes:
 - **Detection against the planted problems.** 85 planted, **77 found, 8 missed, 59 false alarms**. All 8 misses are late tasks inside the 10% grace allowance, which the stated regime permits. All 59 false alarms are odometer flags caused by 3 asset IDs shared between two buses; with those IDs set aside the odometer check gives 8 flags for 8 planted rollbacks.
 - **What a sample can and cannot show.** A 93-record sample per depot (95% confidence, 5% tolerable deviation rate) passed all 9 attribute tests and saw 0 of the 8 deviations in those depots' records (one draw; 57% of draws this size would see none). Such a sample passes 76% of the time when 1% of records deviate. Rare problems need rules on every record.
 - **Audit findings on the synthetic records.** 28 major and 49 minor, including 18 overdue safety checks and 6 overdue six-monthly inspections.
-- **Plan review.** Against 12 practices quoted from sources, the stylised maintenance plan meets 2, partly meets 4 and has gaps on 6.
+- **Plan review.** Against 12 practices quoted from sources, the stylised maintenance plan meets 1, partly meets 4 and has gaps on 7.
 - **Electric-bus checklists.** 25 specification lines (19 sourced, 6 marked ASSUMPTION) and 20 first-article inspection lines (15 sourced, 5 ASSUMPTION).
 
 ## What is in here
@@ -124,7 +124,7 @@ Every test passed, and yet the full-record rules found 8 deviations in the same 
 
 ## Plan review and reliability
 
-The stylised plan meets 2 of 12 quoted practices, partly meets 4 and has gaps on 6 (no condition rating, no ranking of renewals, no targets, no age-related tasks, no record of high-voltage competence, an incomplete inventory). Reliability measures on the synthetic defects: mean distance between failures (MDBF) 32,298 km, 19.9% of defects repeating within 30 days, and defects per 100,000 km of 9.9 at 5 to 9 years against 19.3 at 14 and over. Those rates were typed into the generator, so they demonstrate the calculation and nothing else. See [docs/plan_review.md](docs/plan_review.md).
+The stylised plan meets 1 of 12 quoted practices, partly meets 4 and has gaps on 7 (no condition rating, no ranking of renewals, no targets, no age-related tasks, no record of high-voltage competence, no check on its own records, an incomplete inventory). Reliability measures on the synthetic defects: mean distance between failures (MDBF) 32,298 km, 19.9% of defects repeating within 30 days, and defects per 100,000 km of 9.9 at 5 to 9 years against 19.3 at 14 and over. Those rates were typed into the generator, so they demonstrate the calculation and nothing else. See [docs/plan_review.md](docs/plan_review.md).
 
 ## Incident template and electric-bus inputs
 

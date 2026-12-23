@@ -18,6 +18,6 @@
 
 **Reliability (generator assumptions returned).** 32,298 km between in-service failures; 19.9% of defects repeat within 30 days.
 
-**Maintenance plan.** Against 12 sourced practices the stylised plan meets 2, partly meets 4 and has gaps on 6.
+**Maintenance plan.** Against 12 sourced practices the stylised plan meets 1, partly meets 4 and has gaps on 7.
 
 **Reading this page.** None of the numbers describes a real operator. They show what the checks do on data with known faults.

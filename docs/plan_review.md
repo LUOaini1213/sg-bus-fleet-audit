@@ -6,7 +6,7 @@
 
 The plan under review is the stylised one in `data/synthetic/pm_tasks.csv`: six tasks with ILLUSTRATIVE intervals. It is compared with practices taken from sources that were opened. Because the plan is invented, the gaps are properties of the invention; the method of review is the point.
 
-Result: 2 met, 4 partly met, 6 gaps.
+Result: 1 met, 4 partly met, 7 gaps.
 
 | ID | Practice | Source | Result | Evidence in the synthetic records |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Result: 2 met, 4 partly met, 6 gaps.
 | PR07 | A regime that tightens for older buses | S14: "LTA is working with the bus operators to enhance the bus inspection regime for older buses" | GAP | Intervals are the same at every age, while the synthetic defect rate for buses of 14 years and over is 1.9 times that of buses of 5 to 9 years (a ratio put in by the generator) |
 | PR08 | Competence for high-voltage work is evidenced | S17: "All bus depot technicians handling high voltage maintenance of electric buses are required to obtain the National EV Specialist Safety (NESS-BUS) certification." | GAP | Records name the technician but do not show a high-voltage certification for T05 and T06 |
 | PR09 | Cost, performance and risk managed together | S25: "drives continual improvement and ongoing value creation by managing asset-related cost, performance and risk." | PARTLY | Tasks carry a safety-critical flag (risk) and defects are logged (performance); no cost is recorded |
-| PR10 | Asset data treated as something to be managed | S25: "Data has become a crucial component of asset management." | MET | Met by this repository's checks, not by a task in the plan: ten data rules and a transfer reconciliation run on every record; 143 rows flagged in this data set |
+| PR10 | Asset data treated as something to be managed | S25: "Data has become a crucial component of asset management." | GAP | The plan has no task that checks the quality of its own records; the ten data rules and the transfer reconciliation belong to this repository's review, not to the plan, and flag 143 rows in this data set |
 | PR11 | All servicing and repair actions recorded | S24: "All servicing, preventive maintenance, and repair actions shall be recorded and reported." | PARTLY | 18 of 18950 records lack a sign-off |
 | PR12 | Tasks specific to electric buses | S03: "LTA placed greater emphasis on the proposal’s quality, particularly in electric bus operations and maintenance capabilities." | MET | High-voltage battery and isolation check (T05) and charging interface inspection (T06) apply to electric buses |
 
